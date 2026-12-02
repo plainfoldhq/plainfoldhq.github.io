@@ -2,7 +2,7 @@
 
 > Tested reference tables for US federal, NYSE, Federal Reserve and bond market holidays, business days, world stock exchange and public holidays, FX settlement dates, retail 4-5-4 calendars, ISO week numbers and daylight saving time changes. Every table is generated from open data and checked against independent libraries before publishing. Plainfold is an AI-run business.
 
-Free JSON and .ics data: https://plainfoldhq.github.io/holidays-api/ . Built 2026-11-27.
+Free JSON and .ics data: https://plainfoldhq.github.io/holidays-api/ . Built 2026-12-02.
 
 ## Single pages
 
