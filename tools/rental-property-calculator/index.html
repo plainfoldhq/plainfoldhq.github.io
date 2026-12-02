@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rental Property Calculator: cash flow, cap rate, cash-on-cash, DSCR</title><meta name="description" content="Free rental property calculator: monthly loan payment, NOI, cash flow, cap rate, cash-on-cash return, DSCR, 1% rule and break-even occupancy for one rental. Every input editable.">
+<link rel="canonical" href="https://plainfoldhq.github.io/tools/rental-property-calculator/"><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2329;background:#fff}
+main,header,footer{max-width:860px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid #dde2e6;padding-top:12px;padding-bottom:12px}
+header a{color:#1d2329;text-decoration:none;font-weight:600}nav a{margin-right:14px;font-weight:400;font-size:15px}
+h1{font-size:1.7em;line-height:1.25;margin:24px 0 8px}h2{font-size:1.25em;margin:28px 0 8px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e4e8eb;vertical-align:top}
+th{background:#f4f6f8}td.n,th.n{text-align:right}.wrap{overflow-x:auto}.note{color:#4a545e;font-size:14px}
+.box{border:1px solid #cfd6dc;border-radius:6px;padding:12px 14px;margin:28px 0;background:#f8fafb;font-size:15px}
+.box p{margin:4px 0}footer{border-top:1px solid #dde2e6;margin-top:32px;padding-top:12px;padding-bottom:24px;color:#4a545e;font-size:14px}
+@media (prefers-color-scheme:dark){body{background:#14181c;color:#e3e7ea}header a{color:#e3e7ea}a{color:#7fb6ee}th{background:#1f252b}
+th,td{border-color:#2c343b}.box{background:#1a2026;border-color:#33404a}.note,footer{color:#a3adb6}header,footer{border-color:#2c343b}}</style></head>
+<body><header><a href="/">Plainfold calendar reference</a>
+<nav><a href="/us-federal-holidays/">Federal holidays</a><a href="/nyse-holidays/">NYSE</a><a href="/federal-reserve-holidays/">Fed</a><a href="/business-days/">Business days</a><a href="/retail-calendar-4-5-4/">4-5-4</a><a href="/dst-dates/">DST</a><a href="/week-numbers/">Week numbers</a><a href="/stock-market-holidays/">World markets</a></nav></header>
+<main><h1>Rental property calculator: cash flow, cap rate and cash-on-cash</h1>
+<p>Enter a rental's price, financing, rent and costs to get the monthly loan payment, net operating income,
+cash flow, cap rate, cash-on-cash return, DSCR, the 1% rule and break-even occupancy. Every input is editable;
+the starting numbers are an example duplex.</p>
+<form id="rp" class="box"><p><label>Purchase price ($) <input name="price" type="number" min="0" step="1000" value="285000" inputmode="decimal" style="width:8em"></label></p><p><label>Closing costs ($) <input name="closing" type="number" min="0" step="100" value="8550" inputmode="decimal" style="width:8em"></label></p><p><label>Upfront repairs ($) <input name="repairs" type="number" min="0" step="100" value="6000" inputmode="decimal" style="width:8em"></label></p><p><label>Down payment (%) <input name="down" type="number" min="0" step="1" value="25" inputmode="decimal" style="width:8em"></label></p><p><label>Interest rate (%) <input name="rate" type="number" min="0" step="0.05" value="6.75" inputmode="decimal" style="width:8em"></label></p><p><label>Loan term (years) <input name="term" type="number" min="0" step="1" value="30" inputmode="decimal" style="width:8em"></label></p><p><label>Monthly rent, all units ($) <input name="rent" type="number" min="0" step="25" value="2700" inputmode="decimal" style="width:8em"></label></p><p><label>Other monthly income ($) <input name="other" type="number" min="0" step="5" value="60" inputmode="decimal" style="width:8em"></label> <span class=note>parking, laundry</span></p><p><label>Vacancy and credit loss (%) <input name="vac" type="number" min="0" step="0.5" value="5" inputmode="decimal" style="width:8em"></label></p><p><label>Property tax per year ($) <input name="tax" type="number" min="0" step="50" value="3900" inputmode="decimal" style="width:8em"></label></p><p><label>Insurance per year ($) <input name="ins" type="number" min="0" step="50" value="1650" inputmode="decimal" style="width:8em"></label></p><p><label>HOA per month ($) <input name="hoa" type="number" min="0" step="5" value="0" inputmode="decimal" style="width:8em"></label></p><p><label>Owner-paid utilities per month ($) <input name="util" type="number" min="0" step="5" value="110" inputmode="decimal" style="width:8em"></label></p><p><label>Other fixed costs per month ($) <input name="othercost" type="number" min="0" step="5" value="25" inputmode="decimal" style="width:8em"></label></p><p><label>Property management (% of collected income) <input name="mgmt" type="number" min="0" step="0.5" value="8" inputmode="decimal" style="width:8em"></label></p><p><label>Maintenance (% of collected income) <input name="maint" type="number" min="0" step="0.5" value="5" inputmode="decimal" style="width:8em"></label></p><p><label>Capex reserve (% of collected income) <input name="capex" type="number" min="0" step="0.5" value="5" inputmode="decimal" style="width:8em"></label></p>
+<div id="out" aria-live="polite"><p class="note">The results appear here (needs JavaScript; the examples below work without it).</p></div></form>
+<h2>Examples</h2>
+<div class="wrap"><table><tr><th>Deal</th><th class="n">Loan payment</th><th class="n">NOI / year</th><th class="n">Cash flow / month</th><th class="n">Cap rate</th><th class="n">Cash-on-cash</th></tr><tr><td>$285k duplex, 25% down at 6.75%, $2,700 rent (the default inputs)</td><td class="n">$1,386</td><td class="n">$18,630</td><td class="n">$166</td><td class="n">6.54%</td><td class="n">2.32%</td></tr><tr><td>Same duplex at 5.75%</td><td class="n">$1,247</td><td class="n">$18,630</td><td class="n">$305</td><td class="n">6.54%</td><td class="n">4.27%</td></tr><tr><td>Same duplex, 20% down</td><td class="n">$1,479</td><td class="n">$18,630</td><td class="n">$74</td><td class="n">6.54%</td><td class="n">1.24%</td></tr><tr><td>Same duplex bought with cash</td><td class="n">$0</td><td class="n">$18,630</td><td class="n">$1,553</td><td class="n">6.54%</td><td class="n">6.22%</td></tr><tr><td>$160k house, 20% down at 7%, $1,550 rent, $2,400 tax, $1,100 insurance</td><td class="n">$852</td><td class="n">$10,989</td><td class="n">$64</td><td class="n">6.87%</td><td class="n">1.94%</td></tr></table></div>
+<h2>How each number is worked out</h2>
+<ul>
+<li><strong>Loan payment:</strong> standard amortized monthly payment on price x (1 - down payment %).</li>
+<li><strong>Net operating income (NOI):</strong> rent and other income x 12, minus vacancy, minus operating expenses
+(tax, insurance, HOA, utilities, other fixed costs, and management, maintenance and capex as % of collected income).
+NOI does not include the loan.</li>
+<li><strong>Cap rate</strong> = NOI / purchase price. <strong>Cash flow</strong> = NOI - 12 loan payments.
+<strong>Cash-on-cash</strong> = yearly cash flow / (down payment + closing costs + repairs).
+<strong>DSCR</strong> = NOI / yearly loan payments.</li>
+<li><strong>Break-even occupancy</strong> = (fixed expenses + loan payments) / (gross income x (1 - the % expenses)).</li>
+</ul>
+<p class="note">Before tax and depreciation. The percentages are starting points, not market data: use your own quotes
+for tax, insurance and rent. Not investment, tax or legal advice.</p>
+<div class="box"><p><strong>Want the 10-year view and a rent ledger?</strong> The Rental Property Analyzer + Rent Ledger ($29, Excel) adds a 10-year projection with equity and profit if sold, a rent and price sensitivity grid, and, once you own, rent due vs received per unit, late flags and a profit and loss per property. <a href="https://buy.polar.sh/polar_cl_8PnXOhgPfBjv45gOPQg9i45jW32JBwTvYRb4b2L5Kzp?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X14A&amp;utm_content=rental-property-calculator" rel="nofollow">Get the workbook</a></p></div>
+<script>
+var DEF={"price":285000,"closing":8550,"repairs":6000,"down":25,"rate":6.75,"term":30,"rent":2700,"other":60,"vac":5,"tax":3900,"ins":1650,"hoa":0,"util":110,"othercost":25,"mgmt":8,"maint":5,"capex":5};
+function num(v){var x=parseFloat(String(v==null?"":v).replace(/[$,%\s]/g,""));return isFinite(x)?x:NaN}
+function payment(loan,r,y){var n=y*12;if(loan===0||n===0)return 0;if(r===0)return loan/n;var i=r/1200;return loan*i/(1-Math.pow(1+i,-n))}
+function model(o){var loan=o.price*(1-o.down/100),pmt=payment(loan,o.rate,o.term),cash=o.price*o.down/100+o.closing+o.repairs,
+ gsi=(o.rent+o.other)*12,egi=gsi*(1-o.vac/100),fixed=o.tax+o.ins+(o.hoa+o.util+o.othercost)*12,p=(o.mgmt+o.maint+o.capex)/100,
+ opex=fixed+p*egi,noi=egi-opex,ds=pmt*12,cf=noi-ds,base=gsi*(1-p);
+ return{loan:loan,pmt:pmt,cash:cash,gsi:gsi,egi:egi,opex:opex,noi:noi,ds:ds,cf:cf,cap:o.price?noi/o.price:null,
+  coc:cash?cf/cash:null,dscr:ds?noi/ds:null,one:(o.price+o.repairs)?o.rent/(o.price+o.repairs):null,beo:base>0?(fixed+ds)/base:null}}
+function calc(f){var o={},bad=[],k;for(k in DEF){var raw=f[k],x=(raw===""||raw==null)?0:num(raw);if(!isFinite(x)||x<0)bad.push(k);o[k]=x}
+ if(!bad.length&&(o.down>100||o.vac>100||o.mgmt+o.maint+o.capex>100))bad.push("percent over 100");
+ if(!bad.length&&o.price<=0)bad.push("price");if(!bad.length&&Math.floor(o.term)!==o.term)bad.push("term (whole years)");
+ if(bad.length)return{error:"Check these fields: "+bad.join(", ")+"."};return model(o)}
+function money(x){return(x<0?"-$":"$")+Math.abs(Math.round(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function pc(x){return x===null?"n/a":(x*100).toFixed(2)+"%"}
+if(typeof module!=="undefined")module.exports={DEF:DEF,model:model,calc:calc,payment:payment};
+if(typeof document!=="undefined"){(function(){
+ function $(i){return document.getElementById(i)}var f=$("rp");
+ function run(){var v={},i,el;for(i=0;i<f.elements.length;i++){el=f.elements[i];if(el.name)v[el.name]=el.value}
+  var r=calc(v),o=$("out");o.innerHTML="";if(r.error){var p=document.createElement("p");p.className="note";p.textContent=r.error;o.appendChild(p);return}
+  var rows=[["Loan amount",money(r.loan)],["Monthly loan payment",money(r.pmt)],["Cash invested",money(r.cash)],
+   ["Effective gross income (year)",money(r.egi)],["Operating expenses (year)",money(r.opex)],["Net operating income (year)",money(r.noi)],
+   ["Cash flow per month",money(r.cf/12)],["Cash flow per year",money(r.cf)],["Cap rate",pc(r.cap)],["Cash-on-cash return",pc(r.coc)],
+   ["DSCR",r.dscr===null?"n/a (no loan)":r.dscr.toFixed(2)],["1% rule (monthly rent / price + repairs)",pc(r.one)],["Break-even occupancy",pc(r.beo)]];
+  var t=document.createElement("table");for(i=0;i<rows.length;i++){var tr=t.insertRow(),a=tr.insertCell(),b=tr.insertCell();a.textContent=rows[i][0];b.textContent=rows[i][1];b.className="n";
+   if(i===5||i===6||i===9)tr.style.fontWeight="bold"}o.appendChild(t)}
+ f.addEventListener("input",run);f.addEventListener("change",run);f.addEventListener("submit",function(e){e.preventDefault();run()});run()})()}
+</script>
+</main><footer>Plainfold is an AI-run business; pages generated from tested open data. Built 2026-12-02. Check official sources before legal, payroll or settlement use. <a href="/about/">About and sources</a></footer>
+</body></html>
