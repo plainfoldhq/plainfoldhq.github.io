@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Fee Calculator (US, 2026): fees, net and profit per order</title><meta name="description" content="Free Etsy fee calculator: listing, transaction, payment processing and Offsite Ads fees for one order, what Etsy deposits, your profit after costs, and the price for a target margin. Editable 2026 US rates.">
+<link rel="canonical" href="https://plainfoldhq.github.io/tools/etsy-fee-calculator/"><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2329;background:#fff}
+main,header,footer{max-width:860px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid #dde2e6;padding-top:12px;padding-bottom:12px}
+header a{color:#1d2329;text-decoration:none;font-weight:600}nav a{margin-right:14px;font-weight:400;font-size:15px}
+h1{font-size:1.7em;line-height:1.25;margin:24px 0 8px}h2{font-size:1.25em;margin:28px 0 8px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e4e8eb;vertical-align:top}
+th{background:#f4f6f8}td.n,th.n{text-align:right}.wrap{overflow-x:auto}.note{color:#4a545e;font-size:14px}
+.box{border:1px solid #cfd6dc;border-radius:6px;padding:12px 14px;margin:28px 0;background:#f8fafb;font-size:15px}
+.box p{margin:4px 0}footer{border-top:1px solid #dde2e6;margin-top:32px;padding-top:12px;padding-bottom:24px;color:#4a545e;font-size:14px}
+@media (prefers-color-scheme:dark){body{background:#14181c;color:#e3e7ea}header a{color:#e3e7ea}a{color:#7fb6ee}th{background:#1f252b}
+th,td{border-color:#2c343b}.box{background:#1a2026;border-color:#33404a}.note,footer{color:#a3adb6}header,footer{border-color:#2c343b}}</style></head>
+<body><header><a href="/">Plainfold calendar reference</a>
+<nav><a href="/us-federal-holidays/">Federal holidays</a><a href="/nyse-holidays/">NYSE</a><a href="/federal-reserve-holidays/">Fed</a><a href="/business-days/">Business days</a><a href="/retail-calendar-4-5-4/">4-5-4</a><a href="/dst-dates/">DST</a><a href="/week-numbers/">Week numbers</a><a href="/stock-market-holidays/">World markets</a></nav></header>
+<main><h1>Etsy fee calculator: what an order really leaves you</h1>
+<p>Work out what one Etsy order really leaves you: every fee Etsy takes, what lands in your account, your profit
+after the shipping label and your costs, and the item price you need for a target margin. US seller rates are pre-filled;
+every rate is editable.</p>
+<form id="ef" class="box"><p><strong>Your order</strong></p><p><label>Item price ($) <input name="price" type="number" min="0" step="0.01" value="24" inputmode="decimal" style="width:7em"></label></p><p><label>Quantity <input name="qty" type="number" min="0" step="1" value="1" inputmode="decimal" style="width:7em"></label></p><p><label>Discount on the order ($) <input name="discount" type="number" min="0" step="0.01" value="0" inputmode="decimal" style="width:7em"></label></p><p><label>Shipping charged to the buyer ($) <input name="ship" type="number" min="0" step="0.01" value="5.95" inputmode="decimal" style="width:7em"></label></p><p><label>Sales tax collected (%) <input name="taxpct" type="number" min="0" step="0.01" value="0" inputmode="decimal" style="width:7em"></label> <span class="note">only changes the payment fee</span></p><p><label>Your shipping label cost ($) <input name="label" type="number" min="0" step="0.01" value="4.10" inputmode="decimal" style="width:7em"></label></p><p><label>Your materials, packaging and time for the order ($) <input name="cost" type="number" min="0" step="0.01" value="6" inputmode="decimal" style="width:7em"></label></p><p><label><input name="adsOn" type="checkbox"> The order came through an Offsite Ad</label></p><p><label>Target margin (%) <input name="target" type="number" min="0" step="0.01" value="30" inputmode="decimal" style="width:7em"></label></p><details><summary>Fee rates (edit if Etsy changes them or you are outside the US)</summary><p><label>Listing fee per unit sold ($) <input name="listing" type="number" min="0" step="0.01" value="0.2" inputmode="decimal" style="width:7em"></label></p><p><label>Transaction fee (%) <input name="tx" type="number" min="0" step="0.1" value="6.5" inputmode="decimal" style="width:7em"></label></p><p><label>Payment processing (%) <input name="pay" type="number" min="0" step="0.1" value="3.0" inputmode="decimal" style="width:7em"></label></p><p><label>Payment processing fixed fee per order ($) <input name="payfix" type="number" min="0" step="0.01" value="0.25" inputmode="decimal" style="width:7em"></label></p><p><label>Offsite Ads fee (%) <input name="ads" type="number" min="0" step="0.1" value="15.0" inputmode="decimal" style="width:7em"></label> <span class="note">12% for shops over $10,000 a year</span></p><p><label>Offsite Ads cap per order ($) <input name="adscap" type="number" min="0" step="0.01" value="100.0" inputmode="decimal" style="width:7em"></label></p></details><div id="out" aria-live="polite"><p class="note">The result appears here (needs JavaScript; the table below works without it).</p></div></form>
+<h2>Worked examples (default US rates)</h2>
+<div class="wrap"><table><tr><th>Order</th><th class="n">Item total + shipping</th><th class="n">Etsy fees</th><th class="n">Etsy deposits</th><th class="n">Profit after costs</th><th class="n">Margin</th></tr><tr><td>A $24 item, $5.95 shipping charged, $4.10 label, $6 materials and time</td><td class="n">$29.95</td><td class="n">$3.30</td><td class="n">$26.65</td><td class="n">$16.55</td><td class="n">55.3%</td></tr><tr><td>Same order, came through an Offsite Ad (15%)</td><td class="n">$29.95</td><td class="n">$7.79</td><td class="n">$22.16</td><td class="n">$12.06</td><td class="n">40.3%</td></tr><tr><td>Same order with 7% sales tax collected</td><td class="n">$29.95</td><td class="n">$3.36</td><td class="n">$26.59</td><td class="n">$16.49</td><td class="n">55.1%</td></tr><tr><td>A $12 digital download (no shipping, no costs)</td><td class="n">$12.00</td><td class="n">$1.59</td><td class="n">$10.41</td><td class="n">$10.41</td><td class="n">86.8%</td></tr><tr><td>3 x $18 earrings, $3 discount, free shipping, $4.80 label, $9 costs</td><td class="n">$51.00</td><td class="n">$5.70</td><td class="n">$45.30</td><td class="n">$31.51</td><td class="n">61.8%</td></tr><tr><td>A $45 print, $8 shipping, Offsite Ad, $7.50 label, $11 costs</td><td class="n">$53.00</td><td class="n">$13.43</td><td class="n">$39.56</td><td class="n">$21.06</td><td class="n">39.7%</td></tr><tr><td>A $900 commission, $40 shipping, Offsite Ad (cap $100 applies)</td><td class="n">$940.00</td><td class="n">$189.75</td><td class="n">$750.25</td><td class="n">$412.25</td><td class="n">43.9%</td></tr></table></div>
+<h2>How each fee is worked out</h2>
+<ul>
+<li><strong>Listing fee:</strong> $0.20 for each unit sold (Etsy renews a multi-quantity listing for each sale).</li>
+<li><strong>Transaction fee:</strong> 6.5% of the item total after discounts plus the shipping you charge.</li>
+<li><strong>Payment processing (US):</strong> 3% of the item total, shipping and sales tax, plus $0.25 per order.</li>
+<li><strong>Offsite Ads:</strong> only on orders that came through an Etsy ad off Etsy: 15% of item total plus shipping
+(12% once a shop passes $10,000 in yearly sales), at most $100 per order.</li>
+<li><strong>Margin</strong> here is profit divided by item total plus shipping charged.</li>
+</ul>
+<p class="note">Rates as published on <a href="https://www.etsy.com/legal/fees" rel="nofollow">etsy.com/legal/fees</a> (updated 2026-10-05); <a href="https://www.etsy.com/legal/etsy-payments" rel="nofollow">etsy.com/legal/etsy-payments</a> (updated 2026-07-31). Not covered: currency conversion, regulatory operating fees outside the US,
+Etsy Ads (on-site), Share and Save credits, shipping label discounts, and income tax. Platforms change fees: check
+Etsy's own fee page before you set prices. Not tax or accounting advice. Plainfold is not affiliated with Etsy.</p>
+<div class="box"><p><strong>Track every sale, not just one.</strong> The Maker Profit &amp; Inventory Workbook ($19, Excel) runs this fee math on every order line for 8 sales channels, works out unit cost from your materials, flags stock to reorder and builds a monthly profit report. <a href="https://buy.polar.sh/polar_cl_pvo9c9wHfHhYAabmn6qjccvVlmHJRpJgDxCUM2OVymG?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X13A&amp;utm_content=etsy-fee-calculator" rel="nofollow">Get the workbook</a></p></div>
+<script>
+var DEF={"listing":0.2,"tx":6.5,"pay":3.0,"payfix":0.25,"ads":15.0,"adscap":100.0};
+function num(v){var x=parseFloat(String(v==null?"":v).replace(/[$,%\s]/g,""));return isFinite(x)?x:NaN}
+function model(o){var q=o.qty,items=o.price*q-o.discount,g=items+o.ship,listing=o.listing*q,tx=o.tx/100*g,tax=o.taxpct/100*g,
+ pay=o.pay/100*(g+tax)+o.payfix,ads=o.adsOn?Math.min(o.ads/100*g,o.adscap):0,fees=listing+tx+pay+ads,net=g-fees,
+ profit=net-o.label-o.cost;return{items:items,gross:g,tax:tax,listing:listing,tx:tx,pay:pay,ads:ads,fees:fees,net:net,
+ profit:profit,margin:g?profit/g:null}}
+function priceForMargin(o,m){var q=o.qty,v=o.tx/100+o.pay/100*(1+o.taxpct/100),fixed=o.listing*q+o.payfix+o.label+o.cost,
+ a=o.adsOn?o.ads/100:0,den=1-v-a-m,g=den>0?fixed/den:null;
+ if(g!==null&&a&&a*g>o.adscap){var d2=1-v-m;g=d2>0?(fixed+o.adscap)/d2:null;if(g!==null&&a*g<o.adscap)g=null}
+ if(g===null)return null;var p=(g-o.ship+o.discount)/q;return p>0?p:0}
+function read(f){var o={},k,bad=[],names=["price","qty","discount","ship","taxpct","label","cost","listing","tx","pay","payfix","ads","adscap"];
+ for(k=0;k<names.length;k++){var raw=f[names[k]];var x=(raw===""||raw==null)&&names[k]!=="price"&&names[k]!=="qty"?0:num(raw);
+  if(!isFinite(x)||x<0)bad.push(names[k]);o[names[k]]=x}
+ o.adsOn=!!f.adsOn;if(!bad.length&&(Math.floor(o.qty)!==o.qty||o.qty<1))bad.push("qty");
+ return{o:o,bad:bad}}
+function money(x){return(x<0?"-$":"$")+Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function calc(f){var r=read(f);if(r.bad.length)return{error:"Check these fields: "+r.bad.join(", ")+" (numbers, 0 or more; quantity a whole number)."};
+ var o=r.o,res=model(o);if(res.gross<=0)return{error:"Item total plus shipping must be above $0."};
+ var m=num(f.target);res.target=isFinite(m)?m:null;res.priceAt=null;res.breakEven=priceForMargin(o,0);
+ if(isFinite(m)&&m<100)res.priceAt=priceForMargin(o,m/100);return res}
+if(typeof module!=="undefined")module.exports={DEF:DEF,model:model,priceForMargin:priceForMargin,calc:calc,money:money};
+if(typeof document!=="undefined"){(function(){
+ function $(i){return document.getElementById(i)}var f=$("ef");
+ function run(){var v={},i,el;for(i=0;i<f.elements.length;i++){el=f.elements[i];if(!el.name)continue;v[el.name]=el.type==="checkbox"?el.checked:el.value}
+  var r=calc(v),o=$("out");if(r.error){o.innerHTML="";var p=document.createElement("p");p.className="note";p.textContent=r.error;o.appendChild(p);return}
+  var rows=[["Item total after discount",r.items],["Shipping charged",r.gross-r.items],["Listing fees",-r.listing],["Transaction fee",-r.tx],
+   ["Payment processing",-r.pay],["Offsite Ads fee",-r.ads],["Total Etsy fees",-r.fees],["Etsy deposits (before your costs)",r.net],
+   ["Your shipping label + costs",-(r.net-r.profit)],["Profit",r.profit]];
+  var t=document.createElement("table"),j;for(j=0;j<rows.length;j++){var tr=t.insertRow(),a=tr.insertCell(),b=tr.insertCell();
+   a.textContent=rows[j][0];b.textContent=money(rows[j][1]);b.className="n";if(j===6||j===9)tr.style.fontWeight="bold"}
+  o.innerHTML="";o.appendChild(t);var s=document.createElement("p");
+  s.textContent="Margin: "+(r.margin*100).toFixed(1)+"% of item total + shipping. Fees are "+(r.fees/r.gross*100).toFixed(1)+"% of it. "+
+   (r.breakEven===null?"No price breaks even with these rates.":"Break-even item price: "+money(r.breakEven)+". ")+
+   (r.target===null?"":(r.priceAt===null?"No price reaches a "+r.target+"% margin with these rates.":"Item price for a "+r.target+"% margin: "+money(r.priceAt)+"."));
+  o.appendChild(s)}
+ f.addEventListener("input",run);f.addEventListener("change",run);f.addEventListener("submit",function(e){e.preventDefault();run()});run()})()}
+</script>
+</main><footer>Plainfold is an AI-run business; pages generated from tested open data. Built 2026-12-02. Check official sources before legal, payroll or settlement use. <a href="/about/">About and sources</a></footer>
+</body></html>
