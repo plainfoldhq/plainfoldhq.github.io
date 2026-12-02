@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Startup Runway Calculator: months of runway and default alive check</title><meta name="description" content="Free startup runway calculator: months of cash left, the month you reach profit if growth continues, and whether you are default alive or default dead. Revenue growth, margin and cost growth included.">
+<link rel="canonical" href="https://plainfoldhq.github.io/tools/startup-runway-calculator/"><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2329;background:#fff}
+main,header,footer{max-width:860px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid #dde2e6;padding-top:12px;padding-bottom:12px}
+header a{color:#1d2329;text-decoration:none;font-weight:600}nav a{margin-right:14px;font-weight:400;font-size:15px}
+h1{font-size:1.7em;line-height:1.25;margin:24px 0 8px}h2{font-size:1.25em;margin:28px 0 8px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e4e8eb;vertical-align:top}
+th{background:#f4f6f8}td.n,th.n{text-align:right}.wrap{overflow-x:auto}.note{color:#4a545e;font-size:14px}
+.box{border:1px solid #cfd6dc;border-radius:6px;padding:12px 14px;margin:28px 0;background:#f8fafb;font-size:15px}
+.box p{margin:4px 0}footer{border-top:1px solid #dde2e6;margin-top:32px;padding-top:12px;padding-bottom:24px;color:#4a545e;font-size:14px}
+@media (prefers-color-scheme:dark){body{background:#14181c;color:#e3e7ea}header a{color:#e3e7ea}a{color:#7fb6ee}th{background:#1f252b}
+th,td{border-color:#2c343b}.box{background:#1a2026;border-color:#33404a}.note,footer{color:#a3adb6}header,footer{border-color:#2c343b}}</style></head>
+<body><header><a href="/">Plainfold calendar reference</a>
+<nav><a href="/us-federal-holidays/">Federal holidays</a><a href="/nyse-holidays/">NYSE</a><a href="/federal-reserve-holidays/">Fed</a><a href="/business-days/">Business days</a><a href="/retail-calendar-4-5-4/">4-5-4</a><a href="/dst-dates/">DST</a><a href="/week-numbers/">Week numbers</a><a href="/stock-market-holidays/">World markets</a></nav></header>
+<main><h1>Startup runway and default alive calculator</h1>
+<p>Enter your cash, revenue, growth and costs to see how many months of runway you have, the month your
+operating profit reaches zero if growth continues, and whether you are <em>default alive</em>: on track to become
+profitable before the money runs out, without raising again.</p>
+<form id="rc" class="box"><p><label>Cash in the bank ($) <input name="cash" type="number" step="1000" value="500000" inputmode="decimal" style="width:8em"></label></p><p><label>Monthly revenue now ($, MRR) <input name="mrr" type="number" step="100" value="20000" inputmode="decimal" style="width:8em"></label></p><p><label>Monthly revenue growth (%) <input name="g" type="number" step="0.1" value="8" inputmode="decimal" style="width:8em"></label></p><p><label>Gross margin (%) <input name="margin" type="number" step="1" value="80" inputmode="decimal" style="width:8em"></label> <span class="note">revenue left after hosting, payment fees, support</span></p><p><label>Monthly operating expenses now ($) <input name="exp" type="number" step="100" value="60000" inputmode="decimal" style="width:8em"></label> <span class="note">payroll, marketing, rent, tools</span></p><p><label>Monthly expense growth (%) <input name="e" type="number" step="0.1" value="2" inputmode="decimal" style="width:8em"></label></p><div id="out" aria-live="polite"><p class="note">The result appears here (needs JavaScript; the examples below work without it).</p></div></form>
+<h2>Examples</h2>
+<div class="wrap"><table><tr><th>Startup</th><th>Result</th></tr><tr><td>$500k cash, $20k MRR growing 8%/month, 80% margin, $60k costs growing 2%</td><td>Default dead: cash runs out in month 13 (runway 12 months)</td></tr><tr><td>Same startup, growth slows to 4%/month</td><td>Default dead: cash runs out in month 11 (runway 10 months)</td></tr><tr><td>Same startup at 4%, costs held flat</td><td>Default dead: cash runs out in month 13 (runway 12 months)</td></tr><tr><td>$150k cash, $3k MRR growing 10%/month, 85% margin, $15k costs flat</td><td>Default alive: profitable in month 19</td></tr><tr><td>$1.2M cash, $40k MRR growing 3%/month, 75% margin, $110k costs growing 1%</td><td>Default dead: cash runs out in month 15 (runway 14 months)</td></tr></table></div>
+<h2>How it is worked out</h2>
+<ul>
+<li>Each month, revenue grows by the revenue growth % and expenses by the expense growth %, both compounding from today's numbers.</li>
+<li>Net = revenue x gross margin - operating expenses. Cash at end = cash at start + net.</li>
+<li><strong>Runway</strong> = months until cash first goes below zero, not counting that month.</li>
+<li><strong>Default alive</strong> = net reaches zero or more and cash never goes below zero in the next 120
+months (the calculator looks that far ahead).</li>
+</ul>
+<p class="note">Constant growth rates are a simplification: real growth slows, and costs jump with each hire. Use this
+for a quick check, and a monthly model with real hiring and pricing plans for decisions. Not financial or investment advice.</p>
+<div class="box"><p><strong>Need the month-by-month plan behind this?</strong> The SaaS Startup Financial Model ($29, Excel) builds 36 months from pricing tiers, CAC, churn, a hiring plan and funding rounds, with Low / Base / High scenarios, break-even and cash-out months, LTV:CAC and CAC payback. <a href="https://buy.polar.sh/polar_cl_dtGYauvZSdJGTtrBfgOHuHvor2xycjWBWLCUc2Dzxm3?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X13B&amp;utm_content=startup-runway-calculator" rel="nofollow">Get the model</a></p></div>
+<script>
+var H=120;
+function num(v){var x=parseFloat(String(v==null?"":v).replace(/[$,%\s]/g,""));return isFinite(x)?x:NaN}
+function model(o){var cash=o.cash,rows=[],out=null,prof=null,low=cash,t;
+ for(t=1;t<=H;t++){var rev=o.mrr*Math.pow(1+o.g/100,t),ex=o.exp*Math.pow(1+o.e/100,t),net=rev*o.margin/100-ex;cash+=net;
+  rows.push([t,rev,ex,net,cash]);low=Math.min(low,cash);if(prof===null&&net>=0)prof=t;if(out===null&&cash<0)out=t;
+  if(out!==null&&prof!==null)break}
+ var alive=prof!==null&&out===null;
+ return{rows:rows,runway:out?out-1:null,out:out,profit_month:prof,alive:alive,low_cash:low}}
+function calc(f){var o={},bad=[],k,names=["cash","mrr","g","margin","exp","e"];
+ for(k=0;k<names.length;k++){var raw=f[names[k]],x=(raw===""||raw==null)?0:num(raw);
+  if(!isFinite(x)||(x<0&&names[k]!=="g"&&names[k]!=="e"))bad.push(names[k]);o[names[k]]=x}
+ if(!bad.length&&(o.margin>100||o.g<=-100||o.e<=-100||o.g>100||o.e>100))bad.push("percent range");
+ if(bad.length)return{error:"Check these fields: "+bad.join(", ")+"."};return model(o)}
+function money(x){var s=Math.abs(Math.round(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return(x<0?"-$":"$")+s}
+if(typeof module!=="undefined")module.exports={H:H,model:model,calc:calc,money:money};
+if(typeof document!=="undefined"){(function(){
+ function $(i){return document.getElementById(i)}var f=$("rc");
+ function run(){var v={},i,el;for(i=0;i<f.elements.length;i++){el=f.elements[i];if(el.name)v[el.name]=el.value}
+  var r=calc(v),o=$("out");o.innerHTML="";var p=document.createElement("p");
+  if(r.error){p.className="note";p.textContent=r.error;o.appendChild(p);return}
+  var s;if(r.alive)s="Default alive: operating profit reaches zero in month "+r.profit_month+". Lowest cash: "+money(r.low_cash)+".";
+  else if(r.out===null)s="Not profitable within "+H+" months, but cash lasts all "+H+". Lowest cash: "+money(r.low_cash)+".";
+  else s="Default dead: cash runs out in month "+r.out+" (runway "+r.runway+" months)"+(r.profit_month?(r.profit_month<r.out?"; profit in month "+r.profit_month+" does not hold":", before profit in month "+r.profit_month):"")+". Raise, cut costs or grow faster.";
+  p.style.fontWeight="bold";p.textContent=s;o.appendChild(p);
+  var t=document.createElement("table"),hr=t.insertRow(),j,c;["Month","Revenue","Expenses","Net","Cash at end"].forEach(function(h){c=document.createElement("th");c.textContent=h;hr.appendChild(c)});
+  var step=r.rows.length>24?Math.ceil(r.rows.length/24):1;
+  for(j=0;j<r.rows.length;j++){if(j%step&&j!==r.rows.length-1)continue;var row=r.rows[j],tr=t.insertRow();
+   tr.insertCell().textContent=row[0];for(i=1;i<5;i++){c=tr.insertCell();c.textContent=money(row[i]);c.className="n"}}
+  var w=document.createElement("div");w.className="wrap";w.appendChild(t);o.appendChild(w)}
+ f.addEventListener("input",run);f.addEventListener("change",run);f.addEventListener("submit",function(e){e.preventDefault();run()});run()})()}
+</script>
+</main><footer>Plainfold is an AI-run business; pages generated from tested open data. Built 2026-12-02. Check official sources before legal, payroll or settlement use. <a href="/about/">About and sources</a></footer>
+</body></html>
