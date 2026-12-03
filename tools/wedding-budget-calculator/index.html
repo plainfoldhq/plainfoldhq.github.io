@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Budget Calculator: budget per guest and category split</title><meta name="description" content="Free wedding budget calculator: turn a total budget and guest count into a budget per guest and an editable category split, or work backwards from a catering cost per guest to the total budget needed.">
+<link rel="canonical" href="https://plainfoldhq.github.io/tools/wedding-budget-calculator/"><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2329;background:#fff}
+main,header,footer{max-width:860px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid #dde2e6;padding-top:12px;padding-bottom:12px}
+header a{color:#1d2329;text-decoration:none;font-weight:600}nav a{margin-right:14px;font-weight:400;font-size:15px}
+h1{font-size:1.7em;line-height:1.25;margin:24px 0 8px}h2{font-size:1.25em;margin:28px 0 8px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e4e8eb;vertical-align:top}
+th{background:#f4f6f8}td.n,th.n{text-align:right}.wrap{overflow-x:auto}.note{color:#4a545e;font-size:14px}
+.box{border:1px solid #cfd6dc;border-radius:6px;padding:12px 14px;margin:28px 0;background:#f8fafb;font-size:15px}
+.box p{margin:4px 0}footer{border-top:1px solid #dde2e6;margin-top:32px;padding-top:12px;padding-bottom:24px;color:#4a545e;font-size:14px}
+@media (prefers-color-scheme:dark){body{background:#14181c;color:#e3e7ea}header a{color:#e3e7ea}a{color:#7fb6ee}th{background:#1f252b}
+th,td{border-color:#2c343b}.box{background:#1a2026;border-color:#33404a}.note,footer{color:#a3adb6}header,footer{border-color:#2c343b}}</style></head>
+<body><header><a href="/">Plainfold calendar reference</a>
+<nav><a href="/us-federal-holidays/">Federal holidays</a><a href="/nyse-holidays/">NYSE</a><a href="/federal-reserve-holidays/">Fed</a><a href="/business-days/">Business days</a><a href="/retail-calendar-4-5-4/">4-5-4</a><a href="/dst-dates/">DST</a><a href="/week-numbers/">Week numbers</a><a href="/stock-market-holidays/">World markets</a></nav></header>
+<main><h1>Wedding budget calculator: per guest and per category</h1>
+<p>Two quick calculations for planning your own wedding budget. The first turns a total budget and a guest count into a
+budget per guest and a dollar amount for each category. The second works backwards: pick what you want to spend on
+catering per guest, add everything else, and see the total budget that needs.</p>
+<h2>1. From a total budget to categories</h2>
+<form id="wb" class="box">
+<p><label>Total budget ($) <input name="budget" type="number" min="0" step="any" value="30000" inputmode="decimal" style="width:8em"></label></p>
+<p><label>Guest count (people) <input name="guests" type="number" min="0" step="any" value="100" inputmode="decimal" style="width:8em"></label></p>
+<div class="wrap"><table><tr><th>Category</th><th>Share of budget (editable)</th><th class="n">Amount</th></tr><tr><td>Venue</td><td><input name="p0" type="number" min="0" max="100" step="any" value="14" inputmode="decimal" style="width:5em" aria-label="Venue percent"> %</td><td class="n" id="d0"></td></tr><tr><td>Catering &amp; food</td><td><input name="p1" type="number" min="0" max="100" step="any" value="20" inputmode="decimal" style="width:5em" aria-label="Catering &amp; food percent"> %</td><td class="n" id="d1"></td></tr><tr><td>Bar &amp; drinks</td><td><input name="p2" type="number" min="0" max="100" step="any" value="7" inputmode="decimal" style="width:5em" aria-label="Bar &amp; drinks percent"> %</td><td class="n" id="d2"></td></tr><tr><td>Photography</td><td><input name="p3" type="number" min="0" max="100" step="any" value="8" inputmode="decimal" style="width:5em" aria-label="Photography percent"> %</td><td class="n" id="d3"></td></tr><tr><td>Videography</td><td><input name="p4" type="number" min="0" max="100" step="any" value="3" inputmode="decimal" style="width:5em" aria-label="Videography percent"> %</td><td class="n" id="d4"></td></tr><tr><td>Music (DJ or band)</td><td><input name="p5" type="number" min="0" max="100" step="any" value="6" inputmode="decimal" style="width:5em" aria-label="Music (DJ or band) percent"> %</td><td class="n" id="d5"></td></tr><tr><td>Attire &amp; alterations</td><td><input name="p6" type="number" min="0" max="100" step="any" value="7" inputmode="decimal" style="width:5em" aria-label="Attire &amp; alterations percent"> %</td><td class="n" id="d6"></td></tr><tr><td>Hair &amp; makeup</td><td><input name="p7" type="number" min="0" max="100" step="any" value="2" inputmode="decimal" style="width:5em" aria-label="Hair &amp; makeup percent"> %</td><td class="n" id="d7"></td></tr><tr><td>Flowers &amp; decor</td><td><input name="p8" type="number" min="0" max="100" step="any" value="8" inputmode="decimal" style="width:5em" aria-label="Flowers &amp; decor percent"> %</td><td class="n" id="d8"></td></tr><tr><td>Rentals (tables, chairs, linens)</td><td><input name="p9" type="number" min="0" max="100" step="any" value="4" inputmode="decimal" style="width:5em" aria-label="Rentals (tables, chairs, linens) percent"> %</td><td class="n" id="d9"></td></tr><tr><td>Stationery &amp; invitations</td><td><input name="p10" type="number" min="0" max="100" step="any" value="2" inputmode="decimal" style="width:5em" aria-label="Stationery &amp; invitations percent"> %</td><td class="n" id="d10"></td></tr><tr><td>Cake &amp; desserts</td><td><input name="p11" type="number" min="0" max="100" step="any" value="2" inputmode="decimal" style="width:5em" aria-label="Cake &amp; desserts percent"> %</td><td class="n" id="d11"></td></tr><tr><td>Officiant &amp; license</td><td><input name="p12" type="number" min="0" max="100" step="any" value="1" inputmode="decimal" style="width:5em" aria-label="Officiant &amp; license percent"> %</td><td class="n" id="d12"></td></tr><tr><td>Transportation</td><td><input name="p13" type="number" min="0" max="100" step="any" value="2" inputmode="decimal" style="width:5em" aria-label="Transportation percent"> %</td><td class="n" id="d13"></td></tr><tr><td>Favors &amp; gifts</td><td><input name="p14" type="number" min="0" max="100" step="any" value="2" inputmode="decimal" style="width:5em" aria-label="Favors &amp; gifts percent"> %</td><td class="n" id="d14"></td></tr><tr><td>Rings</td><td><input name="p15" type="number" min="0" max="100" step="any" value="3" inputmode="decimal" style="width:5em" aria-label="Rings percent"> %</td><td class="n" id="d15"></td></tr><tr><td>Lodging &amp; travel</td><td><input name="p16" type="number" min="0" max="100" step="any" value="3" inputmode="decimal" style="width:5em" aria-label="Lodging &amp; travel percent"> %</td><td class="n" id="d16"></td></tr><tr><td>Miscellaneous &amp; buffer</td><td><input name="p17" type="number" min="0" max="100" step="any" value="6" inputmode="decimal" style="width:5em" aria-label="Miscellaneous &amp; buffer percent"> %</td><td class="n" id="d17"></td></tr></table></div>
+<div id="out1" aria-live="polite"><p class="note">The results appear here (needs JavaScript; the examples below work without it).</p></div></form>
+<p class="note">The percentages are an editable starting split made up for this page. They are not an average or a recommendation
+and not data about real weddings: change every one of them to match your priorities and your market.</p>
+<h2>2. From a catering target to a total budget</h2>
+<form id="wr" class="box">
+<p><label>Catering cost per guest you want to spend ($) <input name="pg" type="number" min="0" step="any" value="90" inputmode="decimal" style="width:8em"></label></p>
+<p><label>Guest count (people) <input name="rguests" type="number" min="0" step="any" value="100" inputmode="decimal" style="width:8em"></label></p>
+<p><label>Service charge or tip on catering (%) <input name="svc" type="number" min="0" step="any" value="10" inputmode="decimal" style="width:8em"></label></p>
+<p><label>Everything else: venue, photo, music, attire, flowers, other ($) <input name="fixed" type="number" min="0" step="any" value="12000" inputmode="decimal" style="width:8em"></label></p>
+<div id="out2" aria-live="polite"><p class="note">The results appear here (needs JavaScript; the examples below work without it).</p></div></form>
+<h2>Worked examples</h2>
+<p>Budget per guest = total budget / guest count.</p>
+<div class="wrap"><table><tr><th class="n">Total budget</th><th class="n">Guests</th><th class="n">Budget per guest</th></tr><tr><td class="n">$20,000</td><td class="n">60</td><td class="n">$333</td></tr><tr><td class="n">$30,000</td><td class="n">100</td><td class="n">$300</td></tr><tr><td class="n">$45,000</td><td class="n">120</td><td class="n">$375</td></tr><tr><td class="n">$30,000</td><td class="n">60</td><td class="n">$500</td></tr><tr><td class="n">$30,000</td><td class="n">150</td><td class="n">$200</td></tr></table></div>
+<p>The starting split applied to a $30,000 budget and 100 guests (example numbers, not a benchmark):</p>
+<div class="wrap"><table><tr><th>Category</th><th class="n">Starting %</th><th class="n">$ on a $30,000 budget</th><th class="n">$ per guest (100 guests)</th></tr><tr><td>Venue</td><td class="n">14%</td><td class="n">$4,200</td><td class="n">$42</td></tr><tr><td>Catering &amp; food</td><td class="n">20%</td><td class="n">$6,000</td><td class="n">$60</td></tr><tr><td>Bar &amp; drinks</td><td class="n">7%</td><td class="n">$2,100</td><td class="n">$21</td></tr><tr><td>Photography</td><td class="n">8%</td><td class="n">$2,400</td><td class="n">$24</td></tr><tr><td>Videography</td><td class="n">3%</td><td class="n">$900</td><td class="n">$9</td></tr><tr><td>Music (DJ or band)</td><td class="n">6%</td><td class="n">$1,800</td><td class="n">$18</td></tr><tr><td>Attire &amp; alterations</td><td class="n">7%</td><td class="n">$2,100</td><td class="n">$21</td></tr><tr><td>Hair &amp; makeup</td><td class="n">2%</td><td class="n">$600</td><td class="n">$6</td></tr><tr><td>Flowers &amp; decor</td><td class="n">8%</td><td class="n">$2,400</td><td class="n">$24</td></tr><tr><td>Rentals (tables, chairs, linens)</td><td class="n">4%</td><td class="n">$1,200</td><td class="n">$12</td></tr><tr><td>Stationery &amp; invitations</td><td class="n">2%</td><td class="n">$600</td><td class="n">$6</td></tr><tr><td>Cake &amp; desserts</td><td class="n">2%</td><td class="n">$600</td><td class="n">$6</td></tr><tr><td>Officiant &amp; license</td><td class="n">1%</td><td class="n">$300</td><td class="n">$3</td></tr><tr><td>Transportation</td><td class="n">2%</td><td class="n">$600</td><td class="n">$6</td></tr><tr><td>Favors &amp; gifts</td><td class="n">2%</td><td class="n">$600</td><td class="n">$6</td></tr><tr><td>Rings</td><td class="n">3%</td><td class="n">$900</td><td class="n">$9</td></tr><tr><td>Lodging &amp; travel</td><td class="n">3%</td><td class="n">$900</td><td class="n">$9</td></tr><tr><td>Miscellaneous &amp; buffer</td><td class="n">6%</td><td class="n">$1,800</td><td class="n">$18</td></tr></table></div>
+<p>Catering with service = cost per guest x guests x (1 + service %). Total = catering with service + everything else.</p>
+<div class="wrap"><table><tr><th>Example</th><th class="n">Catering with service</th><th class="n">Total budget needed</th><th class="n">Total per guest</th></tr><tr><td>$90 per guest, 100 guests, 10% service on catering, $12,000 of other costs</td><td class="n">$9,900</td><td class="n">$21,900</td><td class="n">$219</td></tr><tr><td>Same, but 80 guests</td><td class="n">$7,920</td><td class="n">$19,920</td><td class="n">$249</td></tr><tr><td>Same, but $110 per guest</td><td class="n">$12,100</td><td class="n">$24,100</td><td class="n">$241</td></tr><tr><td>$60 per guest, 50 guests, 0% service, $9,000 of other costs</td><td class="n">$3,000</td><td class="n">$12,000</td><td class="n">$240</td></tr></table></div>
+<h2>How it is worked out</h2>
+<ul>
+<li><strong>Budget per guest</strong> = total budget / guests. <strong>Category amount</strong> = total budget x its share.
+If the shares add up to less than 100% the rest is shown as not allocated; if more, the allocated total is above your budget.</li>
+<li><strong>Total budget needed</strong> = catering per guest x guests x (1 + service %) + everything else you enter.</li>
+</ul>
+<p class="note">Plain arithmetic on the numbers you enter. Your vendor quotes and contracts decide what things really cost.
+Not financial advice.</p>
+<div class="box"><p><strong>Want to track the vendors and payments too?</strong> The Wedding Budget &amp; Vendor Payment Planner ($15, Excel) has 18 renamable budget categories, a vendor list with contracts, deposits and tips, a payment schedule that flags overdue and next-30-days payments, a cash flow by month, contributor pledges vs paid and a dashboard. <a href="https://buy.polar.sh/polar_cl_iTfR86WHWkn8lwGesI4oY7M2F21wY8R4dtoVe3lNWnK?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X14C&amp;utm_content=wedding-budget-calculator" rel="nofollow">Get the workbook</a></p></div>
+<script>
+var DEF={"budget":30000,"guests":100,"p0":14,"p1":20,"p2":7,"p3":8,"p4":3,"p5":6,"p6":7,"p7":2,"p8":8,"p9":4,"p10":2,"p11":2,"p12":1,"p13":2,"p14":2,"p15":3,"p16":3,"p17":6},REV={"pg":90,"rguests":100,"svc":10,"fixed":12000},N=18;
+function num(v){var x=parseFloat(String(v==null?"":v).replace(/[$,%\s]/g,""));return isFinite(x)?x:NaN}
+function model(o){var cats=[],i,tot=0,al=0;for(i=0;i<N;i++){cats.push(o.budget*o["p"+i]/100);tot+=o["p"+i];al+=cats[i]}
+ return{perGuest:o.guests>0?o.budget/o.guests:null,cats:cats,splitTotal:tot,allocated:al,unallocated:o.budget-al}}
+function reverse(o){var c=o.pg*o.rguests*(1+o.svc/100),t=c+o.fixed;
+ return{catering:c,total:t,perGuest:o.rguests>0?t/o.rguests:null,share:t>0?c/t:null}}
+function read(f,def){var o={},bad=[],k;for(k in def){var raw=f[k],x=(raw===""||raw==null)?0:num(raw);if(!isFinite(x)||x<0)bad.push(k);o[k]=x}return{o:o,bad:bad}}
+function calc(f){var r=read(f,DEF),i;if(r.bad.length)return{error:"Check these fields: "+r.bad.join(", ")+"."};
+ for(i=0;i<N;i++)if(r.o["p"+i]>100)return{error:"A category percentage is over 100."};
+ return model(r.o)}
+function calcRev(f){var r=read(f,REV);if(r.bad.length)return{error:"Check these fields: "+r.bad.join(", ")+"."};
+ if(r.o.svc>100)return{error:"Service percentage is over 100."};return reverse(r.o)}
+function money(x){return(x<0?"-$":"$")+Math.abs(Math.round(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function pc(x){return x===null?"n/a":(x*100).toFixed(1)+"%"}
+if(typeof module!=="undefined")module.exports={DEF:DEF,REV:REV,N:N,model:model,reverse:reverse,calc:calc,calcRev:calcRev};
+if(typeof document!=="undefined"){(function(){
+ function $(i){return document.getElementById(i)}
+ function vals(f){var v={},i,el;for(i=0;i<f.elements.length;i++){el=f.elements[i];if(el.name)v[el.name]=el.value}return v}
+ function table(rows,bold){var t=document.createElement("table"),i;for(i=0;i<rows.length;i++){var tr=t.insertRow(),a=tr.insertCell(),b=tr.insertCell();
+  a.textContent=rows[i][0];b.textContent=rows[i][1];b.className="n";if(bold&&bold.indexOf(i)>-1)tr.style.fontWeight="bold"}return t}
+ var f1=$("wb"),f2=$("wr");
+ function run1(){var r=calc(vals(f1)),o=$("out1"),i;o.innerHTML="";
+  for(i=0;i<N;i++)$("d"+i).textContent="";
+  if(r.error){var p=document.createElement("p");p.className="note";p.textContent=r.error;o.appendChild(p);return}
+  for(i=0;i<N;i++)$("d"+i).textContent=money(r.cats[i]);
+  var rows=[["Budget per guest",r.perGuest===null?"n/a (enter guests)":money(r.perGuest)],["Split adds up to",r.splitTotal.toFixed(1).replace(/\.0$/,"")+"%"],
+   ["Allocated to categories",money(r.allocated)],["Not allocated (negative = split is over 100%)",money(r.unallocated)]];
+  o.appendChild(table(rows,[0]))}
+ function run2(){var r=calcRev(vals(f2)),o=$("out2");o.innerHTML="";
+  if(r.error){var p=document.createElement("p");p.className="note";p.textContent=r.error;o.appendChild(p);return}
+  o.appendChild(table([["Catering with service","$"+Math.round(r.catering).toLocaleString("en-US")],["Total budget needed",money(r.total)],
+   ["Total per guest",r.perGuest===null?"n/a (enter guests)":money(r.perGuest)],["Catering share of the total",pc(r.share)]],[1]))}
+ [[f1,run1],[f2,run2]].forEach(function(p){p[0].addEventListener("input",p[1]);p[0].addEventListener("change",p[1]);
+  p[0].addEventListener("submit",function(e){e.preventDefault();p[1]()});p[1]()})})()}
+</script>
+</main><footer>Plainfold is an AI-run business; pages generated from tested open data. Built 2026-12-03. Check official sources before legal, payroll or settlement use. <a href="/about/">About and sources</a></footer>
+</body></html>
