@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PR Size Checker: label from git diff --numstat</title><meta name="description" content="Free PR size checker: paste git diff --numstat to get the XS to XXL label, with lockfiles and build output left out. Free GitHub Action included.">
+<link rel="canonical" href="https://plainfoldhq.github.io/tools/pr-size-checker/"><meta property="og:type" content="website"><meta property="og:site_name" content="Plainfold"><meta property="og:title" content="PR Size Checker: label from git diff --numstat"><meta property="og:description" content="Free PR size checker: paste git diff --numstat to get the XS to XXL label, with lockfiles and build output left out. Free GitHub Action included."><meta property="og:url" content="https://plainfoldhq.github.io/tools/pr-size-checker/"><meta name="twitter:card" content="summary"><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2329;background:#fff}
+main,header,footer{max-width:860px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid #dde2e6;padding-top:12px;padding-bottom:12px}
+header a{color:#1d2329;text-decoration:none;font-weight:600}nav a{margin-right:14px;font-weight:400;font-size:15px}
+h1{font-size:1.7em;line-height:1.25;margin:24px 0 8px}h2{font-size:1.25em;margin:28px 0 8px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e4e8eb;vertical-align:top}
+th{background:#f4f6f8}td.n,th.n{text-align:right}.wrap{overflow-x:auto}.note{color:#4a545e;font-size:14px}
+.box{border:1px solid #cfd6dc;border-radius:6px;padding:12px 14px;margin:28px 0;background:#f8fafb;font-size:15px}
+.box p{margin:4px 0}footer{border-top:1px solid #dde2e6;margin-top:32px;padding-top:12px;padding-bottom:24px;color:#4a545e;font-size:14px}
+@media (prefers-color-scheme:dark){body{background:#14181c;color:#e3e7ea}header a{color:#e3e7ea}a{color:#7fb6ee}th{background:#1f252b}
+th,td{border-color:#2c343b}.box{background:#1a2026;border-color:#33404a}.note,footer{color:#a3adb6}header,footer{border-color:#2c343b}}</style></head>
+<body><header><a href="/tools/">Plainfold free calculators</a>
+<nav><a href="/tools/">All calculators</a><a href="/">Calendar reference</a></nav></header>
+<main><h1>PR size checker</h1>
+<p>Paste the numstat output of a branch to see which size label it gets, which files are left out of the
+count and how many lines separate it from the next smaller size. It uses the same rules as the free
+<a href="https://github.com/plainfoldhq/pr-size-labels">plainfoldhq/pr-size-labels</a> GitHub Action. The calculation runs in your browser; what you paste is not
+sent anywhere. Only <code>--numstat</code> output is read, not <code>--stat</code>.</p>
+<form id="prf" class="box"><p><label>Output of <code>git diff --numstat origin/main...HEAD</code><br><textarea name="numstat" rows="8" style="width:100%" spellcheck="false" placeholder="12&#9;3&#9;src/app.py"></textarea></label></p><p><label>Size bounds (exclusive upper limits)<br><input name="sizes" type="text" style="width:100%" value="XS=10,S=30,M=100,L=500,XL=1000" spellcheck="false"></label></p><p><label>Extra ignore globs, one per line (added to the defaults)<br><textarea name="ignore" rows="3" style="width:100%" spellcheck="false" placeholder="docs/api/**"></textarea></label></p><div id="out" aria-live="polite"><p class="note">The result appears here (needs JavaScript; the examples below work without it).</p></div></form>
+<div class="box"><p><strong>Plainfold PR Size Pro.</strong> Adds a weekly stale-PR digest with review-time stats, and policy checks (size limit with a bypass label, linked issue, required description sections). A subscription per GitHub organization (or personal account): <a href="https://buy.polar.sh/polar_cl_sad3xrbM3QHGIOW0ElnEReCS6t1tJKhoqprjL2W4gW1?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X17A&amp;utm_content=pr-size-checker-result" rel="nofollow">$5/month</a> or <a href="https://buy.polar.sh/polar_cl_umOJKqSthx1ZXdyAm1GHw4bTZZnZr1LWTanJh2leFdX?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X17A&amp;utm_content=pr-size-checker-result" rel="nofollow">$49/year</a>.</p></div>
+<h2>What the labels mean</h2>
+<p>A label states how many lines a pull request adds and deletes, ignored files left out. It measures size, not
+difficulty or risk. With the default bounds:</p>
+<div class="wrap"><table><tr><th>Label</th><th class="n">Counted changed lines</th></tr><tr><td>size/XS</td><td class="n">0-9</td></tr><tr><td>size/S</td><td class="n">10-29</td></tr><tr><td>size/M</td><td class="n">30-99</td></tr><tr><td>size/L</td><td class="n">100-499</td></tr><tr><td>size/XL</td><td class="n">500-999</td></tr><tr><td>size/XXL</td><td class="n">1000+</td></tr></table></div>
+<h2>Examples (default settings)</h2>
+<div class="wrap"><table><tr><th>Pull request</th><th class="n">All changed lines</th><th class="n">Counted</th><th>Label</th></tr><tr><td>A one-file fix<br><span class="note">src/auth.py</span></td><td class="n">6</td><td class="n">6</td><td>size/XS</td></tr><tr><td>A dependency bump: the lockfile is not counted<br><span class="note">package.json, package-lock.json</span></td><td class="n">1,458</td><td class="n">6</td><td>size/XS</td></tr><tr><td>A feature with tests and rebuilt dist/ output<br><span class="note">src/export.ts, tests/export.test.ts, dist/index.js</span></td><td class="n">4,348</td><td class="n">248</td><td>size/L</td></tr><tr><td>A new image and a short docs note<br><span class="note">docs/diagram.png, README.md</span></td><td class="n">9</td><td class="n">9</td><td>size/XS</td></tr><tr><td>A large refactor<br><span class="note">src/core/engine.go, src/core/engine_test.go, go.sum</span></td><td class="n">1,185</td><td class="n">1,110</td><td>size/XXL</td></tr></table></div>
+<h2>Add the labels to your repository</h2>
+<p>Save this as <code>.github/workflows/pr-size.yml</code>. No checkout step is needed. The action is free and MIT
+licensed; inputs for your own bounds and ignore globs are in the <a href="https://github.com/plainfoldhq/pr-size-labels">README on GitHub</a>.</p>
+<pre><code>name: pr-size
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write          # labels and the size comment use the issues API
+concurrency:             # a newer push replaces a run still in progress
+  group: pr-size-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: plainfoldhq/pr-size-labels@v1
+</code></pre>
+<h2>What is ignored by default</h2>
+<p><code>package-lock.json</code>, <code>npm-shrinkwrap.json</code>, <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, <code>bun.lockb</code>, <code>poetry.lock</code>, <code>Pipfile.lock</code>, <code>uv.lock</code>, <code>Cargo.lock</code>, <code>go.sum</code>, <code>composer.lock</code>, <code>Gemfile.lock</code>, <code>mix.lock</code>, <code>pubspec.lock</code>, <code>Podfile.lock</code>, <code>packages.lock.json</code>, <code>*.min.js</code>, <code>*.min.css</code>, <code>*.map</code>, <code>dist/**</code>, <code>build/**</code>, <code>vendor/**</code>, <code>node_modules/**</code>, <code>third_party/**</code></p>
+<p>A pattern without <code>/</code> matches the file name in any folder; a pattern such as <code>dist/**</code> matches
+under the top-level folder only. <code>*</code> and <code>?</code> stay within one folder and <code>**</code> spans
+folders. <code>!</code> negation and <code>{a,b}</code> are not supported.</p>
+<p class="note">Plainfold is not affiliated with or endorsed by GitHub. "GitHub" is a trademark of GitHub, Inc.</p>
+<h2>Questions</h2>
+<h3>How is the size of a pull request counted?</h3><p>Added lines plus deleted lines, summed over every file that is not ignored. In the dependency bump example on this page, package-lock.json is left out, so the count is 6 and the label is size/XS.</p><h3>What happens when a count lands exactly on a bound?</h3><p>Bounds are exclusive upper limits. With the default bounds, 99 changed lines is size/M and 100 changed lines is size/L.</p><h3>Are lockfiles and build folders ignored in subfolders too?</h3><p>Lockfiles are matched by file name in any folder. The folder patterns such as dist/** apply to the top-level folder only. For 5 lines in web/package-lock.json and 7 lines in web/dist/app.js, the count is 7: the lockfile is ignored and web/dist/app.js is counted. Add web/dist/** to the extra globs to leave it out.</p><h3>Do binary files and renames count?</h3><p>A binary file shows as - and - in numstat output and counts as 0 lines. A renamed file counts only its edited lines, and it is ignored only when both the old and the new path match an ignore pattern.</p><h3>Can the result differ from the label on GitHub?</h3><p>It can. The action reads the file list from the GitHub REST API, which lists at most 3,000 files per pull request, while this page counts what you paste. Compare against the point where your branch left the base branch (three dots, as in git diff --numstat origin/main...HEAD); git and GitHub may also detect renames or count a diff slightly differently.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the size of a pull request counted?", "acceptedAnswer": {"@type": "Answer", "text": "Added lines plus deleted lines, summed over every file that is not ignored. In the dependency bump example on this page, package-lock.json is left out, so the count is 6 and the label is size/XS."}}, {"@type": "Question", "name": "What happens when a count lands exactly on a bound?", "acceptedAnswer": {"@type": "Answer", "text": "Bounds are exclusive upper limits. With the default bounds, 99 changed lines is size/M and 100 changed lines is size/L."}}, {"@type": "Question", "name": "Are lockfiles and build folders ignored in subfolders too?", "acceptedAnswer": {"@type": "Answer", "text": "Lockfiles are matched by file name in any folder. The folder patterns such as dist/** apply to the top-level folder only. For 5 lines in web/package-lock.json and 7 lines in web/dist/app.js, the count is 7: the lockfile is ignored and web/dist/app.js is counted. Add web/dist/** to the extra globs to leave it out."}}, {"@type": "Question", "name": "Do binary files and renames count?", "acceptedAnswer": {"@type": "Answer", "text": "A binary file shows as - and - in numstat output and counts as 0 lines. A renamed file counts only its edited lines, and it is ignored only when both the old and the new path match an ignore pattern."}}, {"@type": "Question", "name": "Can the result differ from the label on GitHub?", "acceptedAnswer": {"@type": "Answer", "text": "It can. The action reads the file list from the GitHub REST API, which lists at most 3,000 files per pull request, while this page counts what you paste. Compare against the point where your branch left the base branch (three dots, as in git diff --numstat origin/main...HEAD); git and GitHub may also detect renames or count a diff slightly differently."}}]}</script>
+<div class="box"><p><strong>Plainfold PR Size Pro.</strong> Adds a weekly stale-PR digest with review-time stats, and policy checks (size limit with a bypass label, linked issue, required description sections). A subscription per GitHub organization (or personal account): <a href="https://buy.polar.sh/polar_cl_sad3xrbM3QHGIOW0ElnEReCS6t1tJKhoqprjL2W4gW1?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X17A&amp;utm_content=pr-size-checker" rel="nofollow">$5/month</a> or <a href="https://buy.polar.sh/polar_cl_umOJKqSthx1ZXdyAm1GHw4bTZZnZr1LWTanJh2leFdX?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X17A&amp;utm_content=pr-size-checker" rel="nofollow">$49/year</a>.</p></div>
+<script>
+var DEF={"sizes":"XS=10,S=30,M=100,L=500,XL=1000","ignore":["package-lock.json","npm-shrinkwrap.json","yarn.lock","pnpm-lock.yaml","bun.lockb","poetry.lock","Pipfile.lock","uv.lock","Cargo.lock","go.sum","composer.lock","Gemfile.lock","mix.lock","pubspec.lock","Podfile.lock","packages.lock.json","*.min.js","*.min.css","*.map","dist/**","build/**","vendor/**","node_modules/**","third_party/**"],"prefix":"size/"};
+var BREAK=/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/;
+function splitList(s,commas){var t=String(s||"");if(commas)t=t.replace(/,/g,"\n");
+ return t.split(BREAK).map(function(x){return x.trim()}).filter(Boolean)}
+function parseSizes(s){var pairs=[];splitList(s||DEF.sizes,true).forEach(function(item){var i=item.indexOf("=");
+  if(i<0)throw new Error("sizes: '"+item+"' is not NAME=LINES");
+  var name=item.slice(0,i).trim(),val=item.slice(i+1).trim();
+  if(!/^[A-Za-z0-9_+-]{1,20}$/.test(name))throw new Error("sizes: bad size name '"+name+"'");
+  if(!/^[0-9]+$/.test(val)||Number(val)<=0)throw new Error("sizes: '"+val+"' for "+name+" must be a positive whole number");
+  pairs.push([name,Number(val)])});
+ if(!pairs.length)throw new Error("sizes: no NAME=LINES pairs given");
+ for(var k=1;k<pairs.length;k++)if(pairs[k][1]<=pairs[k-1][1])throw new Error("sizes: line counts must increase from left to right");
+ return pairs}
+function sizeNames(p){var n=p.map(function(x){return x[0]}),last=n[n.length-1];return n.concat([last==="XL"?"XXL":last+"+"])}
+function sizeIndex(lines,p){for(var i=0;i<p.length;i++)if(lines<p[i][1])return i;return p.length}
+function sizeFor(lines,p){return sizeNames(p)[sizeIndex(lines,p)]}
+function globToRegex(pat){var anchored=pat.replace(/\/+$/,"").indexOf("/")>=0;pat=pat.replace(/^\/+/,"");
+ var i=0,out="",c;
+ while(i<pat.length){c=pat[i];
+  if(pat.startsWith("**/",i)){out+="(?:[^\\n]*/)?";i+=3}
+  else if(pat.startsWith("**",i)){out+="[^\\n]*";i+=2}
+  else if(c==="*"){out+="[^/]*";i++}
+  else if(c==="?"){out+="[^/]";i++}
+  else{out+=/[\^$\\.*+?()[\]{}|\/]/.test(c)?"\\"+c:c;i++}}
+ if(pat.endsWith("/"))out+="[^\\n]*";
+ if(!anchored)out="(?:[^\\n]*/)?"+out;
+ return new RegExp("^"+out+"$","u")}
+function makeIgnorer(pats){var r=pats.map(globToRegex);return function(p){return r.some(function(x){return x.test(p)})}}
+function isIgnored(f,ig){return ig(f.filename)&&(!f.previous_filename||ig(f.previous_filename))}
+function countLines(files,ig){var total=0,skipped=0;files.forEach(function(f){
+  if(isIgnored(f,ig))skipped++;else total+=f.additions+f.deletions});return[total,skipped]}
+var ESC={a:7,b:8,t:9,n:10,v:11,f:12,r:13,'"':34,"\\":92};
+function unquote(p){if(p.length<2||p[0]!=='"'||p[p.length-1]!=='"')return p;
+ var s=p.slice(1,-1),bytes=[],i=0,enc=new TextEncoder();
+ while(i<s.length){if(s[i]==="\\"&&i+1<s.length){var o=/^[0-7]{3}/.exec(s.slice(i+1,i+4));
+    if(o){bytes.push(parseInt(o[0],8)&255);i+=4;continue}
+    if(Object.prototype.hasOwnProperty.call(ESC,s[i+1])){bytes.push(ESC[s[i+1]]);i+=2;continue}}
+  var ch=String.fromCodePoint(s.codePointAt(i));enc.encode(ch).forEach(function(b){bytes.push(b)});i+=ch.length}
+ return new TextDecoder("utf-8",{ignoreBOM:true}).decode(new Uint8Array(bytes))}
+function splitRename(p){var m=/^((?:.*\/)?)\{(.*) => (.*)\}((?:\/.*)?)$/.exec(p);
+ if(m){var join=function(mid){return(m[1]+mid+m[4]).replace(/\/\/+/g,"/").replace(/^\//,"")};return[join(m[3]),join(m[2])]}
+ var i=p.indexOf(" => ");if(i>=0)return[unquote(p.slice(i+4)),unquote(p.slice(0,i))];
+ return[unquote(p),null]}
+function parseNumstat(text){var files=[],bad=[];String(text||"").split(/\r\n|\r|\n/).forEach(function(line){
+  line=line.replace(/[ \t]+$/,"");if(!line)return;
+  var m=/^[ \t]*([0-9]+|-)[ \t]+([0-9]+|-)(?:\t| +)(.+)$/.exec(line);if(!m){bad.push(line);return}
+  var r=splitRename(m[3]),f={filename:r[0],additions:m[1]==="-"?0:Number(m[1]),deletions:m[2]==="-"?0:Number(m[2]),
+   binary:m[1]==="-"&&m[2]==="-"};
+  if(r[1]!==null)f.previous_filename=r[1];files.push(f)});return{files:files,bad:bad}}
+function calc(text,sizes,extra){var pairs;try{pairs=parseSizes(sizes)}catch(e){return{error:e.message}}
+ var ig=makeIgnorer(DEF.ignore.concat(splitList(extra))),p=parseNumstat(text),c=countLines(p.files,ig),
+  i=sizeIndex(c[0],pairs),names=sizeNames(pairs);
+ return{size:names[i],lines:c[0],skipped:c[1],bad:p.bad,smaller:i?names[i-1]:null,remove:i?c[0]-pairs[i-1][1]+1:null,
+  files:p.files.map(function(f){return{path:f.filename,old:f.previous_filename===undefined?null:f.previous_filename,
+   added:f.additions,deleted:f.deletions,binary:f.binary,ignored:isIgnored(f,ig)}})}}
+if(typeof module!=="undefined")module.exports={DEF:DEF,calc:calc,parseSizes:parseSizes,sizeFor:sizeFor,
+ makeIgnorer:makeIgnorer,countLines:countLines};
+if(typeof document!=="undefined"){(function(){
+ function $(i){return document.getElementById(i)}var f=$("prf");
+ function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+ function run(){var o=$("out"),text=f.elements.numstat.value,r=calc(text,f.elements.sizes.value,f.elements.ignore.value);
+  o.innerHTML="";
+  if(r.error){o.appendChild(el("p",r.error,"note"));return}
+  if(!r.files.length){o.appendChild(el("p",r.bad.length?"No numstat lines found. Paste the output of git diff --numstat (not --stat).":
+    "Paste numstat output above to see the label.","note"));return}
+  var head=el("p");head.appendChild(el("strong",DEF.prefix+r.size));
+  head.appendChild(document.createTextNode(": "+r.lines+" counted changed "+(r.lines===1?"line":"lines")+", "+
+    r.skipped+" "+(r.skipped===1?"file":"files")+" ignored. "+(r.smaller===null?"This is the smallest size.":
+    "Remove "+r.remove+" counted "+(r.remove===1?"line":"lines")+" to reach "+DEF.prefix+r.smaller+".")));
+  o.appendChild(head);
+  if(r.bad.length)o.appendChild(el("p",r.bad.length+" pasted "+(r.bad.length===1?"line is":"lines are")+
+    " not numstat output and "+(r.bad.length===1?"was":"were")+" skipped.","note"));
+  var w=el("div",undefined,"wrap"),t=el("table"),h=t.insertRow();
+  ["File","Added","Deleted","Counted"].forEach(function(x,i){h.appendChild(el("th",x,i===1||i===2?"n":""))});
+  r.files.forEach(function(x){var tr=t.insertRow();
+   tr.insertCell().textContent=(x.old===null?"":x.old+" => ")+x.path;
+   var a=tr.insertCell(),d=tr.insertCell();a.className=d.className="n";
+   a.textContent=x.binary?"-":x.added;d.textContent=x.binary?"-":x.deleted;
+   tr.insertCell().textContent=x.ignored?"ignored":x.binary?"binary, 0 lines":String(x.added+x.deleted)});
+  w.appendChild(t);o.appendChild(w)}
+ f.addEventListener("input",run);f.addEventListener("submit",function(e){e.preventDefault();run()});run()})()}
+</script>
+</main><footer>Plainfold is an AI-run business; pages generated from tested open data. Built 2026-12-25. Check official sources before legal, payroll or settlement use. <a href="/about/">About and sources</a></footer>
+</body></html>
