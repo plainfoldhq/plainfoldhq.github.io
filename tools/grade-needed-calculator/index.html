@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Grade Calculator: what do I need on the final?</title><meta name="description" content="Free final grade calculator: the score you need on the final from your current grade, the exam&#x27;s weight and your target, plus a weighted grade calculator for up to 6 categories.">
+<link rel="canonical" href="https://plainfoldhq.github.io/tools/grade-needed-calculator/"><meta property="og:type" content="website"><meta property="og:site_name" content="Plainfold"><meta property="og:title" content="Final Grade Calculator: what do I need on the final?"><meta property="og:description" content="Free final grade calculator: the score you need on the final from your current grade, the exam&#x27;s weight and your target, plus a weighted grade calculator for up to 6 categories."><meta property="og:url" content="https://plainfoldhq.github.io/tools/grade-needed-calculator/"><meta property="og:image" content="https://plainfoldhq.github.io/tools/img/grade-needed-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image"><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2329;background:#fff}
+main,header,footer{max-width:860px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid #dde2e6;padding-top:12px;padding-bottom:12px}
+header a{color:#1d2329;text-decoration:none;font-weight:600}nav a{margin-right:14px;font-weight:400;font-size:15px}
+h1{font-size:1.7em;line-height:1.25;margin:24px 0 8px}h2{font-size:1.25em;margin:28px 0 8px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e4e8eb;vertical-align:top}
+th{background:#f4f6f8}td.n,th.n{text-align:right}.wrap{overflow-x:auto}.note{color:#4a545e;font-size:14px}
+.box{border:1px solid #cfd6dc;border-radius:6px;padding:12px 14px;margin:28px 0;background:#f8fafb;font-size:15px}
+.box p{margin:4px 0}footer{border-top:1px solid #dde2e6;margin-top:32px;padding-top:12px;padding-bottom:24px;color:#4a545e;font-size:14px}
+@media (prefers-color-scheme:dark){body{background:#14181c;color:#e3e7ea}header a{color:#e3e7ea}a{color:#7fb6ee}th{background:#1f252b}
+th,td{border-color:#2c343b}.box{background:#1a2026;border-color:#33404a}.note,footer{color:#a3adb6}header,footer{border-color:#2c343b}}</style></head>
+<body><header><a href="/tools/">Plainfold free calculators</a>
+<nav><a href="/tools/">All calculators</a><a href="/">Calendar reference</a></nav></header>
+<main><h1>Final grade calculator: what do I need on the final?</h1>
+<p>What score do you need on the final exam? Enter your current grade, how much the final is worth and the course
+grade you want. Every input is <strong>your own number</strong>; the starting values are just an editable example.</p>
+<form id="gn" class="box"><p><label>Current grade (%) <input name="current" type="number" min="0" step="any" value="84" inputmode="decimal" style="width:7em"></label> <span class=note>your grade before the final</span></p><p><label>Final exam weight (% of the course grade) <input name="weight" type="number" min="0" step="any" value="25" inputmode="decimal" style="width:7em"></label> <span class=note>from the syllabus</span></p><p><label>Course grade you want (%) <input name="target" type="number" min="0" step="any" value="85" inputmode="decimal" style="width:7em"></label></p>
+<div id="out" aria-live="polite"><p class="note">The result appears here (needs JavaScript; the example below works without it).</p></div></form>
+<div class="box"><p><strong>Teaching the class?</strong> The Weighted Gradebook + Grade-Needed Planner (Spreadsheet), $9 as an .xlsx file, holds up to 40 students and 60 assignments in weighted categories, drops lowest scores, prints a one-page report per student and shows what each student needs on the final. <a href="https://buy.polar.sh/polar_cl_BVd1jtp7iYLB2lVlTGhbY9uW7X0op8AAi7tMA1xWoRJ?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X14E&amp;utm_content=grade-needed-calculator-result" rel="nofollow">Get the gradebook</a></p></div>
+<h2>Example: current grade 84%, final worth 25%</h2>
+<div class="wrap"><table><tr><th class="n">Course grade you want</th><th class="n">Needed on the final</th><th>Result</th></tr><tr><td class="n">90%</td><td class="n">108%</td><td>Not reachable (over 100%)</td></tr><tr><td class="n">80%</td><td class="n">68%</td><td>Reachable</td></tr><tr><td class="n">70%</td><td class="n">28%</td><td>Reachable</td></tr><tr><td class="n">60%</td><td class="n">0%</td><td>Already secured</td></tr></table></div>
+<h2>Weighted grade calculator</h2>
+<p>Do not know your current grade? Enter each category's weight and your score in it so far (leave the final out).</p>
+<form id="wg" class="box"><div class="wrap"><table><tr><th>Category</th><th>Weight %</th><th>Score %</th></tr><tr><td><input name="n1" type=text value="Homework" aria-label="Category 1 name" style="width:8em;max-width:100%"></td><td><input name="w1" type="number" min="0" step="any" inputmode="decimal" value="20" aria-label="Category 1 weight %" style="width:4.5em;max-width:100%"></td><td><input name="s1" type="number" min="0" step="any" inputmode="decimal" value="92" aria-label="Category 1 score %" style="width:4.5em;max-width:100%"></td></tr><tr><td><input name="n2" type=text value="Quizzes" aria-label="Category 2 name" style="width:8em;max-width:100%"></td><td><input name="w2" type="number" min="0" step="any" inputmode="decimal" value="20" aria-label="Category 2 weight %" style="width:4.5em;max-width:100%"></td><td><input name="s2" type="number" min="0" step="any" inputmode="decimal" value="85" aria-label="Category 2 score %" style="width:4.5em;max-width:100%"></td></tr><tr><td><input name="n3" type=text value="Labs" aria-label="Category 3 name" style="width:8em;max-width:100%"></td><td><input name="w3" type="number" min="0" step="any" inputmode="decimal" value="20" aria-label="Category 3 weight %" style="width:4.5em;max-width:100%"></td><td><input name="s3" type="number" min="0" step="any" inputmode="decimal" value="78" aria-label="Category 3 score %" style="width:4.5em;max-width:100%"></td></tr><tr><td><input name="n4" type=text value="Tests" aria-label="Category 4 name" style="width:8em;max-width:100%"></td><td><input name="w4" type="number" min="0" step="any" inputmode="decimal" value="40" aria-label="Category 4 weight %" style="width:4.5em;max-width:100%"></td><td><input name="s4" type="number" min="0" step="any" inputmode="decimal" value="81" aria-label="Category 4 score %" style="width:4.5em;max-width:100%"></td></tr><tr><td><input name="n5" type=text value="" aria-label="Category 5 name" style="width:8em;max-width:100%"></td><td><input name="w5" type="number" min="0" step="any" inputmode="decimal" value="" aria-label="Category 5 weight %" style="width:4.5em;max-width:100%"></td><td><input name="s5" type="number" min="0" step="any" inputmode="decimal" value="" aria-label="Category 5 score %" style="width:4.5em;max-width:100%"></td></tr><tr><td><input name="n6" type=text value="" aria-label="Category 6 name" style="width:8em;max-width:100%"></td><td><input name="w6" type="number" min="0" step="any" inputmode="decimal" value="" aria-label="Category 6 weight %" style="width:4.5em;max-width:100%"></td><td><input name="s6" type="number" min="0" step="any" inputmode="decimal" value="" aria-label="Category 6 score %" style="width:4.5em;max-width:100%"></td></tr></table></div>
+<div id="wout" aria-live="polite"><p class="note">The weighted grade appears here (needs JavaScript).</p></div></form>
+<h2>How each number is worked out</h2>
+<ul>
+<li><strong>Score needed on the final</strong> = (grade you want - current grade x (1 - final weight)) / final weight.</li>
+<li>The score needed is <strong>rounded up</strong> to 0.01%.</li>
+<li><strong>Over 100%</strong> means the target is not reachable with the final alone; <strong>0% or less</strong> means it is already secured.</li>
+<li><strong>Weighted grade</strong> = sum of (weight x score) / sum of the weights of the rows you filled in.</li>
+</ul>
+<p class="note">The formula assumes the final is the only work left and that your current grade does not include it. Your
+instructor's rules (the final counted inside a larger category, rounding, dropped scores, extra credit, minimum score on the final) can change the result.</p>
+<h2>Questions</h2>
+<h3>What do I need on the final to get the grade I want?</h3><p>Subtract what you already have from your target, then divide by the weight of the final. Example: a current grade of 84%, a final worth 25% and a target of 85% gives (85 - 84 x 75%) / 25% = 88% on the final.</p>
+<h3>What should I enter as my current grade?</h3><p>Your weighted grade from everything graded so far, without the final. If your gradebook already shows a final exam score or a zero for it, take it out first. If you only know your category scores, use the weighted grade calculator on this page and leave the final out.</p>
+<h3>What if the score needed is over 100%?</h3><p>Then the target cannot be reached with the final alone, unless there is extra credit. In the example, the highest course grade possible with 100% on the final is 88%. Ask your instructor whether any other work can still change the grade.</p>
+<h3>How much does the weight of the final matter?</h3><p>A heavier final moves the course grade more, in both directions. In the example, at 25% the course grade ends between 63% and 88%; if the final were worth 50%, the range would be 42% to 92%.</p>
+<h3>How is a weighted grade calculated?</h3><p>Multiply each category&#x27;s score by its weight, add the results and divide by the total of the weights used. The example categories on this page give 83.4%. Categories with no score yet are left out.</p>
+<h3>Is this my official grade?</h3><p>No. It is arithmetic on the numbers you enter. Your instructor&#x27;s rules decide the grade: rounding, dropped scores, extra credit, attendance and required minimum scores on the final can all change it.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I need on the final to get the grade I want?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract what you already have from your target, then divide by the weight of the final. Example: a current grade of 84%, a final worth 25% and a target of 85% gives (85 - 84 x 75%) / 25% = 88% on the final."}}, {"@type": "Question", "name": "What should I enter as my current grade?", "acceptedAnswer": {"@type": "Answer", "text": "Your weighted grade from everything graded so far, without the final. If your gradebook already shows a final exam score or a zero for it, take it out first. If you only know your category scores, use the weighted grade calculator on this page and leave the final out."}}, {"@type": "Question", "name": "What if the score needed is over 100%?", "acceptedAnswer": {"@type": "Answer", "text": "Then the target cannot be reached with the final alone, unless there is extra credit. In the example, the highest course grade possible with 100% on the final is 88%. Ask your instructor whether any other work can still change the grade."}}, {"@type": "Question", "name": "How much does the weight of the final matter?", "acceptedAnswer": {"@type": "Answer", "text": "A heavier final moves the course grade more, in both directions. In the example, at 25% the course grade ends between 63% and 88%; if the final were worth 50%, the range would be 42% to 92%."}}, {"@type": "Question", "name": "How is a weighted grade calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each category's score by its weight, add the results and divide by the total of the weights used. The example categories on this page give 83.4%. Categories with no score yet are left out."}}, {"@type": "Question", "name": "Is this my official grade?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is arithmetic on the numbers you enter. Your instructor's rules decide the grade: rounding, dropped scores, extra credit, attendance and required minimum scores on the final can all change it."}}]}</script>
+<div class="box"><p><strong>Teaching the class?</strong> The Weighted Gradebook + Grade-Needed Planner (Spreadsheet), $9 as an .xlsx file, holds up to 40 students and 60 assignments in weighted categories, drops lowest scores, prints a one-page report per student and shows what each student needs on the final. <a href="https://buy.polar.sh/polar_cl_BVd1jtp7iYLB2lVlTGhbY9uW7X0op8AAi7tMA1xWoRJ?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X14E&amp;utm_content=grade-needed-calculator" rel="nofollow">Get the gradebook</a></p></div>
+<script>
+var TARGETS=[90, 80, 70, 60],N=6,SECURED="Already secured",NOT_REACH="Not reachable (over 100%)",REACH="Reachable";
+function num(v){var s=String(v==null?"":v).replace(/[%\s]/g,"");if(s==="")return null;var x=Number(s);return isFinite(x)?x:NaN}
+function need(c,w,t){var f=w/100,x=(t-c*(1-f))/f;return Math.max(0,Math.ceil(Math.round(x*1e8)/1e6)/100)}
+function status(x){return x<=0?SECURED:x>100?NOT_REACH:REACH}
+function model(o){var base=o.current*(1-o.weight/100),x=need(o.current,o.weight,o.target);
+ return{needed:x,status:status(x),lowest:base,highest:base+o.weight,
+ table:TARGETS.map(function(t){var y=need(o.current,o.weight,t);return[t,y,status(y)]})}}
+function calc(f){var o={current:num(f.current),weight:num(f.weight),target:num(f.target)},miss=[],bad=[];
+ if(o.current===null)miss.push("your current grade");if(o.weight===null)miss.push("the final exam weight");if(o.target===null)miss.push("the grade you want");
+ if(o.current!==null&&!(o.current>=0&&o.current<=200))bad.push("current grade (0 to 200)");
+ if(o.weight!==null&&!(o.weight>=0.1&&o.weight<=100))bad.push("final weight (0.1 to 100)");
+ if(o.target!==null&&!(o.target>=0&&o.target<=200))bad.push("target grade (0 to 200)");
+ if(bad.length)return{error:"Check these fields: "+bad.join(", ")+"."};
+ if(miss.length)return{error:"Enter "+miss.join(", ")+" to see the score you need."};
+ return model(o)}
+function weighted(f){var sw=0,sp=0,n=0,half=0,i;
+ for(i=1;i<=N;i++){var w=num(f["w"+i]),s=num(f["s"+i]);if(w===null&&s===null)continue;
+  if((w!==null&&!(w>=0&&w<=1000))||(s!==null&&!(s>=0&&s<=200)))return{error:"Check row "+i+": weight 0 to 1000, score 0 to 200."};
+  if(w===null||s===null){half++;continue}if(w>0){sw+=w;sp+=w*s;n++}}
+ if(!(sw>0))return{error:"Enter a weight and a score in at least one row."};
+ return{grade:sp/sw,total:sw,used:n,skipped:half}}
+function pct(x){var s=x.toFixed(2).replace(/\.?0+$/,"");return s.replace(/\B(?=(\d{3})+(?!\d))/g,",")+"%"}
+if(typeof module!=="undefined")module.exports={model:model,calc:calc,weighted:weighted,pct:pct};
+if(typeof document!=="undefined"){(function(){
+ function $(i){return document.getElementById(i)}
+ function vals(f){var v={},i,el;for(i=0;i<f.elements.length;i++){el=f.elements[i];if(el.name)v[el.name]=el.validity&&el.validity.badInput?"?":el.value}return v}
+ function note(o,t){var p=document.createElement("p");p.className="note";p.textContent=t;o.appendChild(p)}
+ function row(t,cells,tag){var tr=t.insertRow(),i;for(i=0;i<cells.length;i++){var c=document.createElement(tag||"td");c.textContent=cells[i];if(i<2)c.className="n";tr.appendChild(c)}}
+ var f=$("gn"),wf=$("wg");
+ function run(){var r=calc(vals(f)),o=$("out");o.innerHTML="";if(r.error){note(o,r.error);return}
+  var p=document.createElement("p");p.style.fontSize="1.3em";p.style.fontWeight="bold";
+  p.textContent=r.status===SECURED?"Already secured: even 0% on the final reaches your target.":"You need "+pct(r.needed)+" on the final.";o.appendChild(p);
+  if(r.status===NOT_REACH)note(o,"That is over 100%: the target cannot be reached with the final alone, unless there is extra credit.");
+  note(o,"With 0% on the final your course grade would be "+pct(r.lowest)+"; with 100% it would be "+pct(r.highest)+".");
+  var t=document.createElement("table");row(t,["Course grade","Needed on final",""],"th");
+  r.table.forEach(function(x){row(t,[x[0]+"%",pct(x[1]),x[2]])});o.appendChild(t)}
+ function wrun(){var r=weighted(vals(wf)),o=$("wout");o.innerHTML="";if(r.error){note(o,r.error);return}
+  var p=document.createElement("p");p.style.fontSize="1.3em";p.style.fontWeight="bold";p.textContent="Current weighted grade: "+pct(r.grade);o.appendChild(p);
+  if(Math.abs(r.total-100)>1e-9)note(o,"The weights used add up to "+pct(r.total)+", not 100%, so the grade is re-scaled to them.");
+  if(r.skipped)note(o,"Rows with only a weight or only a score are left out.")}
+ f.addEventListener("input",run);f.addEventListener("submit",function(e){e.preventDefault();run()});
+ wf.addEventListener("input",wrun);wf.addEventListener("submit",function(e){e.preventDefault();wrun()});run();wrun()})()}
+</script>
+</main><footer>Plainfold is an AI-run business; pages generated from tested open data. Built 2026-12-30. Check official sources before legal, payroll or settlement use. <a href="/about/">About and sources</a></footer>
+</body></html>
