@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booth Rent vs Commission Calculator: take-home both ways and break-even</title><meta name="description" content="Free booth rent vs commission calculator for stylists and barbers: weekly and yearly take-home each way, the difference and the break-even service revenue from your own numbers.">
+<link rel="canonical" href="https://plainfoldhq.github.io/tools/booth-rent-vs-commission-calculator/"><meta property="og:type" content="website"><meta property="og:site_name" content="Plainfold"><meta property="og:title" content="Booth Rent vs Commission Calculator: take-home both ways and break-even"><meta property="og:description" content="Free booth rent vs commission calculator for stylists and barbers: weekly and yearly take-home each way, the difference and the break-even service revenue from your own numbers."><meta property="og:url" content="https://plainfoldhq.github.io/tools/booth-rent-vs-commission-calculator/"><meta property="og:image" content="https://plainfoldhq.github.io/tools/img/booth-rent-vs-commission-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image"><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2329;background:#fff}
+main,header,footer{max-width:860px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid #dde2e6;padding-top:12px;padding-bottom:12px}
+header a{color:#1d2329;text-decoration:none;font-weight:600}nav a{margin-right:14px;font-weight:400;font-size:15px}
+h1{font-size:1.7em;line-height:1.25;margin:24px 0 8px}h2{font-size:1.25em;margin:28px 0 8px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e4e8eb;vertical-align:top}
+th{background:#f4f6f8}td.n,th.n{text-align:right}.wrap{overflow-x:auto}.note{color:#4a545e;font-size:14px}
+.box{border:1px solid #cfd6dc;border-radius:6px;padding:12px 14px;margin:28px 0;background:#f8fafb;font-size:15px}
+.box p{margin:4px 0}footer{border-top:1px solid #dde2e6;margin-top:32px;padding-top:12px;padding-bottom:24px;color:#4a545e;font-size:14px}
+@media (prefers-color-scheme:dark){body{background:#14181c;color:#e3e7ea}header a{color:#e3e7ea}a{color:#7fb6ee}th{background:#1f252b}
+th,td{border-color:#2c343b}.box{background:#1a2026;border-color:#33404a}.note,footer{color:#a3adb6}header,footer{border-color:#2c343b}}</style></head>
+<body><header><a href="/tools/">Plainfold free calculators</a>
+<nav><a href="/tools/">All calculators</a><a href="/">Calendar reference</a></nav></header>
+<main><h1>Booth rent vs commission calculator</h1>
+<p>Compare renting a booth, chair or suite with working on commission: weekly and yearly take-home each way, the
+difference and the weekly service revenue where the two are equal. For hair stylists, barbers, nail techs and estheticians.
+Every input is <strong>your own number</strong>: this page has no market rates, and the starting values are a made-up,
+editable example.</p>
+<form id="br" class="box"><p><label>Service revenue per week ($) <input name="service" type="number" min="0" step="any" value="1100" inputmode="decimal" style="width:8em"></label> <span class=note>what clients pay for your services</span></p><p><label>Your commission on services (%) <input name="commission" type="number" min="0" step="any" value="55" inputmode="decimal" style="width:8em"></label></p><p><label>Retail product sales per week ($) <input name="retail" type="number" min="0" step="any" value="150" inputmode="decimal" style="width:8em"></label> <span class=note>optional</span></p><p><label>Your commission on retail (%) <input name="retail_comm" type="number" min="0" step="any" value="10" inputmode="decimal" style="width:8em"></label> <span class=note>optional</span></p><p><label>Tips per week ($) <input name="tips" type="number" min="0" step="any" value="160" inputmode="decimal" style="width:8em"></label> <span class=note>optional, counted both ways</span></p><p><label>Salon product, back-bar or card charge (% of service revenue) <input name="charge_pct" type="number" min="0" step="any" value="0" inputmode="decimal" style="width:8em"></label> <span class=note>on commission, optional</span></p><p><label>Flat salon charges to you per week on commission ($) <input name="charges" type="number" min="0" step="any" value="10" inputmode="decimal" style="width:8em"></label> <span class=note>fees, including card or tip fees taken from you, optional</span></p><p><label>Booth, chair or suite rent per week ($) <input name="rent" type="number" min="0" step="any" value="275" inputmode="decimal" style="width:8em"></label> <span class=note>monthly rent: enter month x 12 / 52 and keep weeks of rent at 52</span></p><p><label>Weeks of rent you pay a year <input name="rent_weeks" type="number" min="0" step="any" value="52" inputmode="decimal" style="width:8em"></label> <span class=note>empty = 52</span></p><p><label>Weeks you work a year <input name="weeks" type="number" min="0" step="any" value="48" inputmode="decimal" style="width:8em"></label> <span class=note>weeks off earn nothing</span></p><p><label>Renting: your products and back-bar (% of service revenue) <input name="products" type="number" min="0" step="any" value="8" inputmode="decimal" style="width:8em"></label></p><p><label>Renting: your retail margin (%) <input name="margin" type="number" min="0" step="any" value="40" inputmode="decimal" style="width:8em"></label> <span class=note>profit as a share of the retail price</span></p><p><label>Renting: card fees (%) <input name="card" type="number" min="0" step="any" value="3" inputmode="decimal" style="width:8em"></label> <span class=note>on services, retail and tips</span></p><p><label>Renting: other costs per week ($) <input name="other" type="number" min="0" step="any" value="35" inputmode="decimal" style="width:8em"></label> <span class=note>software, insurance, licence and so on</span></p>
+<div id="out" aria-live="polite"><p class="note">The results appear here (needs JavaScript; the examples below work without it).</p></div></form>
+<div class="box"><p><strong>Want to track what you actually take home?</strong> The Booth Rent vs Commission + Stylist Income Workbook (Spreadsheet), $12 as an .xlsx file, compares both ways with itemised costs, shows revenue per hour for up to 30 services and logs up to 104 weeks of take-home against your weekly goal. <a href="https://buy.polar.sh/polar_cl_PjYhCSy1S0jYI17d7d1T6spMAVAbYMsj8WFvW3DzGn6?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X20A&amp;utm_content=booth-rent-vs-commission-calculator-result" rel="nofollow">Get the workbook</a></p></div>
+<h2>Examples (made-up numbers)</h2>
+<div class="wrap"><table><tr><th>Example</th><th class="n">Commission a week</th><th class="n">Booth rent a week</th><th class="n">Break-even revenue</th></tr><tr><td>The default inputs: 55% commission or 275 a week rent</td><td class="n">$770.00</td><td class="n">$856.78</td><td class="n">$844.75</td></tr><tr><td>Same, 45% commission</td><td class="n">$660.00</td><td class="n">$856.78</td><td class="n">$652.77</td></tr><tr><td>Same, 65% commission</td><td class="n">$880.00</td><td class="n">$856.78</td><td class="n">$1,196.74</td></tr><tr><td>Same, rent 400 a week</td><td class="n">$770.00</td><td class="n">$721.37</td><td class="n">$1,243.04</td></tr><tr><td>Same, 700 of services a week</td><td class="n">$550.00</td><td class="n">$500.78</td><td class="n">$844.75</td></tr></table></div>
+<h2>How each number is worked out</h2>
+<ul>
+<li><strong>Commission take-home</strong> = service revenue x your commission % + retail sales x retail commission % + tips - service revenue x salon charge % - flat salon charges.</li>
+<li><strong>Rent per working week</strong> = weekly rent x weeks of rent paid / weeks you work.</li>
+<li><strong>Booth rent take-home</strong> = service revenue x (1 - products % - card %) + retail sales x (retail margin % - card %) + tips x (1 - card %) - rent per working week - other costs.</li>
+<li><strong>A year</strong> = a week x weeks you work.</li>
+<li><strong>Break-even service revenue</strong> = the revenue where the two take-homes are equal, with retail sales and tips held the same.</li>
+</ul>
+<p class="note">Arithmetic on the numbers you enter, not a market rate or a promise of income. It is before tax, and assumes the
+same clients, prices, retail sales and tips either way. Not financial, tax, legal or accounting advice.</p>
+<h2>Questions</h2>
+<h3>Is booth rent or commission better?</h3><p>It depends on your own revenue, commission %, rent and costs. With the made-up example, $1,100.00 of services a week leaves $770.00 on 55% commission and $856.78 renting at $275.00 a week. Replace every figure with your own.</p>
+<h3>What is the break-even service revenue?</h3><p>The weekly service revenue at which renting and commission leave the same take-home. In the example it is $844.75; at 65% commission it is $1,196.74, and with rent of $400 a week it is $1,243.04. Retail sales and tips are held the same.</p>
+<h3>Why does the number of weeks you pay rent matter?</h3><p>You may owe rent in weeks you do not work. In the example, rent is paid 52 weeks and worked 48, so it counts as $297.92 per working week. If rent were due only for 48 weeks, renting would leave $879.70 a week instead of $856.78.</p>
+<h3>Does this include tax?</h3><p>No. It compares take-home before tax. Employees on commission and self-employed renters are often taxed differently, and this page does not know your situation. Check that before you decide.</p>
+<h3>What does it leave out?</h3><p>Paid holiday, sick pay, benefits, deposits, start-up equipment, time spent booking and doing books, and whether your clients follow you. Put a weekly figure for anything you can price into the other costs.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is booth rent or commission better?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your own revenue, commission %, rent and costs. With the made-up example, $1,100.00 of services a week leaves $770.00 on 55% commission and $856.78 renting at $275.00 a week. Replace every figure with your own."}}, {"@type": "Question", "name": "What is the break-even service revenue?", "acceptedAnswer": {"@type": "Answer", "text": "The weekly service revenue at which renting and commission leave the same take-home. In the example it is $844.75; at 65% commission it is $1,196.74, and with rent of $400 a week it is $1,243.04. Retail sales and tips are held the same."}}, {"@type": "Question", "name": "Why does the number of weeks you pay rent matter?", "acceptedAnswer": {"@type": "Answer", "text": "You may owe rent in weeks you do not work. In the example, rent is paid 52 weeks and worked 48, so it counts as $297.92 per working week. If rent were due only for 48 weeks, renting would leave $879.70 a week instead of $856.78."}}, {"@type": "Question", "name": "Does this include tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. It compares take-home before tax. Employees on commission and self-employed renters are often taxed differently, and this page does not know your situation. Check that before you decide."}}, {"@type": "Question", "name": "What does it leave out?", "acceptedAnswer": {"@type": "Answer", "text": "Paid holiday, sick pay, benefits, deposits, start-up equipment, time spent booking and doing books, and whether your clients follow you. Put a weekly figure for anything you can price into the other costs."}}]}</script>
+<div class="box"><p><strong>Want to track what you actually take home?</strong> The Booth Rent vs Commission + Stylist Income Workbook (Spreadsheet), $12 as an .xlsx file, compares both ways with itemised costs, shows revenue per hour for up to 30 services and logs up to 104 weeks of take-home against your weekly goal. <a href="https://buy.polar.sh/polar_cl_PjYhCSy1S0jYI17d7d1T6spMAVAbYMsj8WFvW3DzGn6?utm_source=site&amp;utm_medium=web&amp;utm_campaign=X20A&amp;utm_content=booth-rent-vs-commission-calculator" rel="nofollow">Get the workbook</a></p></div>
+<script>
+var DEF={"service":1100,"commission":55,"retail":150,"retail_comm":10,"tips":160,"charge_pct":0,"charges":10,"rent":275,"rent_weeks":52,"weeks":48,"products":8,"margin":40,"card":3,"other":35},REQ=["service","commission","rent","weeks"],PCT=["charge_pct","commission","retail_comm","products","margin","card"],STEPS=[-20,-10,0,10,20],LIMIT=1e9;
+function num(v){var x=parseFloat(String(v==null?"":v).replace(/[$,%\s]/g,""));return isFinite(x)?x:NaN}
+function sign(x){return Math.abs(x)<0.005?0:(x>0?1:-1)}
+function week(o,s){var c=s*(o.commission-o.charge_pct)/100+o.retail*o.retail_comm/100+o.tips-o.charges,rw=o.rent*o.rent_weeks/o.weeks,
+ r=s*(1-o.products/100-o.card/100)+o.retail*(o.margin-o.card)/100+o.tips*(1-o.card/100)-rw-o.other;return[c,r]}
+function model(o){var w=week(o,o.service),z=week(o,0),a=1-o.products/100-o.card/100-o.commission/100+o.charge_pct/100,b=z[1]-z[0],be=null,m,t=[],i;
+ if(Math.abs(a)>1e-9&&((a>0&&b<-1e-7)||(a<0&&b>1e-7)))be=-b/a;
+ if(be!==null)m=a>0?"Booth rent leaves more above that weekly service revenue, commission below it.":"Booth rent leaves more below that weekly service revenue, commission above it.";
+ else if(Math.abs(a)<=1e-9&&Math.abs(b)<=1e-7)m="Both leave the same at every service revenue.";
+ else if(a>1e-9||(Math.abs(a)<=1e-9&&b>0))m="No break-even: booth rent is ahead or level at every service revenue.";
+ else m="No break-even: commission is ahead or level at every service revenue.";
+ for(i=0;i<STEPS.length;i++){var s=o.service*(1+STEPS[i]/100),x=week(o,s);t.push([STEPS[i],s,x[0],x[1],x[1]-x[0]])}
+ var d=w[1]-w[0];
+ return{comm:w[0],rent:w[1],diff:d,comm_year:w[0]*o.weeks,rent_year:w[1]*o.weeks,diff_year:d*o.weeks,rent_per_week:o.rent*o.rent_weeks/o.weeks,
+ verdict:sign(d)>0?"Booth rent leaves you more":(sign(d)<0?"Commission leaves you more":"Both leave the same"),be:be,meaning:m,table:t}}
+function calc(f){var o={},bad=[],need=[],k;for(k in DEF){var raw=f[k],empty=(raw===""||raw==null),x;
+  if(empty){if(REQ.indexOf(k)>=0)need.push(k);x=k==="rent_weeks"?52:0}else x=num(raw);
+  if(!isFinite(x)||x<0||x>LIMIT||(PCT.indexOf(k)>=0&&x>100))bad.push(k);o[k]=x}
+ if(!bad.length&&!need.length){if(!(o.weeks>=1&&o.weeks<=52))bad.push("weeks you work (1 to 52)");if(o.rent_weeks>52)bad.push("weeks of rent (0 to 52)")}
+ if(bad.length)return{error:"Check these fields: "+bad.join(", ")+"."};
+ if(need.length)return{error:"Fill in these fields to compare: "+need.join(", ")+"."};
+ var r=model(o),j;for(j in r)if(typeof r[j]==="number"&&(!isFinite(r[j])||Math.abs(r[j])>1e15))return{error:"Those numbers are too large or too small to work with. Check the fields."};return r}
+function fromForm(els){var v={},bad=[],i,el;for(i=0;i<els.length;i++){el=els[i];if(!el.name)continue;if(el.validity&&el.validity.badInput)bad.push(el.name);v[el.name]=el.value}
+ if(bad.length)return{error:"Check these fields: "+bad.join(", ")+" (not a number)."};return calc(v)}
+function money(x){return(x<-0.004?"-$":"$")+Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function whole(x){return money(Math.round(x)).slice(0,-3)}
+if(typeof module!=="undefined")module.exports={DEF:DEF,model:model,calc:calc,fromForm:fromForm};
+if(typeof document!=="undefined"){(function(){
+ function $(i){return document.getElementById(i)}var f=$("br");
+ function table(o,head,rows,bold){var w=document.createElement("div"),t=document.createElement("table"),i,j;w.className="wrap";
+  if(head){var hr=t.insertRow();for(j=0;j<head.length;j++){var th=document.createElement("th");th.textContent=head[j];if(j)th.className="n";hr.appendChild(th)}}
+  for(i=0;i<rows.length;i++){var tr=t.insertRow();for(j=0;j<rows[i].length;j++){var c=tr.insertCell();c.textContent=rows[i][j];if(j)c.className="n"}if(i<bold)tr.style.fontWeight="bold"}w.appendChild(t);o.appendChild(w)}
+ function el(o,tag,text){var e=document.createElement(tag);e.textContent=text;o.appendChild(e)}
+ function run(){var r=fromForm(f.elements),o=$("out");o.innerHTML="";if(r.error){var p=document.createElement("p");p.className="note";p.textContent=r.error;o.appendChild(p);return}
+  el(o,"h3",r.verdict);
+  table(o,["","Commission","Booth rent"],[["Take-home a week",money(r.comm),money(r.rent)],["Take-home a year",money(r.comm_year),money(r.rent_year)]],2);
+  table(o,null,[["Difference a week (rent minus commission)",money(r.diff)],["Difference a year",money(r.diff_year)],["Break-even weekly service revenue",r.be===null?"none":money(r.be)]],0);
+  el(o,"p",r.meaning);
+  el(o,"h3","If service revenue changes");
+  table(o,["Services","Commission","Rent","Difference"],r.table.map(function(x){return[(x[0]>0?"+":"")+x[0]+"%",whole(x[2]),whole(x[3]),whole(x[4])]}),0)
+  el(o,"p","Whole amounts. Difference is rent minus commission; retail sales and tips stay the same.")}
+ f.addEventListener("input",run);f.addEventListener("change",run);f.addEventListener("submit",function(e){e.preventDefault();run()});run()})()}
+</script>
+</main><footer>Plainfold is an AI-run business; pages generated from tested open data. Built 2026-12-30. Check official sources before legal, payroll or settlement use. <a href="/about/">About and sources</a></footer>
+</body></html>
